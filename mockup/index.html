@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helen's Bakery — Cakes worth celebrating</title>
+<meta name="description" content="Helen's Bakery — hand-baked cakes in small batches. Choose a cake and we'll have it ready for your table.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23A8453F'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23FAF5EE' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Helen's Bakery — mockup
+   Palette: warm paper, cocoa ink, muted berry
+   ============================================================ */
+:root{
+  --cream:#FAF5EE;
+  --cream-2:#F3E9DD;
+  --paper:#FFFDFA;
+  --ink:#2B1D16;
+  --ink-soft:#6E5B4E;
+  --berry:#A8453F;
+  --berry-dark:#8B352F;
+  --line:rgba(43,29,22,.12);
+  --line-strong:rgba(43,29,22,.22);
+  --radius:16px;
+  --shadow:0 18px 40px -22px rgba(43,29,22,.35);
+  --font-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --font-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --wrap:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--berry);color:var(--cream)}
+:focus-visible{outline:2px solid var(--berry);outline-offset:3px;border-radius:4px}
+.wrap{width:min(100% - 48px,var(--wrap));margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:16px;top:-60px;z-index:100;background:var(--ink);color:var(--cream);padding:10px 16px;border-radius:8px;transition:top .2s}
+.skip-link:focus{top:12px}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:999px;padding:13px 24px;border:1px solid transparent;
+  font-size:.9rem;font-weight:500;letter-spacing:.01em;line-height:1;
+  transition:background .2s,color .2s,border-color .2s,transform .15s;
+}
+.btn:active{transform:translateY(1px)}
+.btn--primary{background:var(--berry);color:#fff}
+.btn--primary:hover{background:var(--berry-dark)}
+.btn--ghost{border-color:var(--line-strong);background:transparent}
+.btn--ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.btn--block{width:100%}
+
+/* ---------- announcement ---------- */
+.announce{
+  background:var(--ink);color:#EFE3D6;
+  font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  text-align:center;padding:9px 16px;
+}
+.announce span{color:#C9A98F}
+
+/* ---------- header ---------- */
+.site-head{
+  position:sticky;top:0;z-index:40;
+  background:rgba(250,245,238,.86);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid transparent;
+  transition:border-color .25s,box-shadow .25s;
+}
+.site-head.is-scrolled{border-color:var(--line);box-shadow:0 8px 30px -22px rgba(43,29,22,.5)}
+.site-head__inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:74px}
+.logo{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.logo__mark{
+  width:38px;height:38px;border-radius:50%;background:var(--berry);color:#fff;
+  display:grid;place-items:center;font-family:var(--font-display);font-size:1.3rem;line-height:1;
+  padding-bottom:2px;
+}
+.logo__text{font-family:var(--font-display);font-size:1.45rem;letter-spacing:.01em;line-height:1}
+.logo__text small{display:block;font-family:var(--font-body);font-size:.56rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px}
+.nav{display:flex;align-items:center;gap:34px;font-size:.88rem}
+.nav a{position:relative;padding:6px 0;color:var(--ink-soft);transition:color .2s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--berry);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{transform:scaleX(1)}
+.head-actions{display:flex;align-items:center;gap:10px}
+.cart-btn{
+  position:relative;display:inline-flex;align-items:center;gap:9px;
+  border:1px solid var(--line-strong);background:transparent;border-radius:999px;
+  padding:10px 17px 10px 15px;font-size:.85rem;font-weight:500;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.cart-btn:hover{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.cart-btn svg{width:17px;height:17px}
+.cart-count{
+  min-width:20px;height:20px;border-radius:999px;background:var(--berry);color:#fff;
+  display:grid;place-items:center;font-size:.68rem;font-weight:600;padding:0 6px;
+  transition:transform .2s;
+}
+.cart-count[data-empty="true"]{display:none}
+.cart-count.bump{animation:bump .35s ease}
+@keyframes bump{40%{transform:scale(1.35)}}
+.burger{
+  display:none;width:42px;height:42px;border:1px solid var(--line-strong);border-radius:999px;
+  background:transparent;place-items:center;
+}
+.burger svg{width:18px;height:18px}
+.mobile-menu{
+  display:none;border-top:1px solid var(--line);background:var(--cream);
+  padding:8px 24px 20px;
+}
+.mobile-menu a{display:block;padding:13px 2px;border-bottom:1px solid var(--line);font-family:var(--font-display);font-size:1.35rem}
+.mobile-menu.is-open{display:block}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(40px,6vw,74px) 0 clamp(48px,7vw,86px)}
+.hero__grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(32px,5vw,64px);align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);
+  margin:0 0 22px;
+}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--berry)}
+.hero h1{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(2.9rem,6.4vw,4.9rem);line-height:1.02;letter-spacing:-.015em;
+  margin:0 0 24px;
+}
+.hero h1 em{font-style:italic;color:var(--berry)}
+.hero__lead{max-width:44ch;color:var(--ink-soft);font-size:1.03rem;margin:0 0 32px}
+.hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-bottom:38px}
+.link-arrow{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:500;border-bottom:1px solid var(--line-strong);padding-bottom:3px;transition:gap .2s,border-color .2s}
+.link-arrow:hover{gap:13px;border-color:var(--berry)}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:.76rem;letter-spacing:.06em;color:var(--ink-soft)}
+.hero__meta span{display:inline-flex;align-items:center;gap:8px}
+.hero__meta span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--berry)}
+.hero__media{position:relative}
+.hero__media svg{
+  display:block;width:100%;height:auto;border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.hero__media::after{
+  content:"";position:absolute;inset:16px -16px -16px 16px;
+  border:1px solid var(--line-strong);border-radius:var(--radius);z-index:-1;
+}
+.hero__badge{
+  position:absolute;left:-18px;bottom:26px;background:var(--paper);
+  border:1px solid var(--line);border-radius:12px;padding:13px 18px;
+  box-shadow:0 14px 30px -18px rgba(43,29,22,.5);
+  display:flex;align-items:center;gap:12px;max-width:230px;
+}
+.hero__badge svg{width:22px;height:22px;color:var(--berry);flex-shrink:0}
+.hero__badge strong{display:block;font-family:var(--font-display);font-size:1.05rem;line-height:1.2}
+.hero__badge span{font-size:.72rem;color:var(--ink-soft)}
+
+/* ---------- section heading ---------- */
+.section{padding:clamp(56px,8vw,96px) 0;scroll-margin-top:90px}
+.section--paper{background:var(--paper);border-block:1px solid var(--line)}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap;margin-bottom:36px}
+.section-head h2{
+  font-family:var(--font-display);font-weight:400;font-size:clamp(2rem,3.6vw,2.9rem);
+  line-height:1.05;letter-spacing:-.01em;margin:8px 0 0;
+}
+.section-head p{margin:10px 0 0;color:var(--ink-soft);max-width:48ch;font-size:.94rem}
+.section-head .eyebrow{margin:0}
+
+/* ---------- filters ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  border:1px solid var(--line-strong);background:transparent;border-radius:999px;
+  padding:8px 15px;font-size:.8rem;color:var(--ink-soft);
+  transition:background .2s,color .2s,border-color .2s;
+}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip.is-active{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+
+/* ---------- product grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,28px)}
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--line-strong)}
+.card__media{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--cream-2)}
+.card__media img,.card__media svg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.card:hover .card__media img{transform:scale(1.045)}
+.tag{
+  position:absolute;top:12px;left:12px;background:rgba(255,253,250,.94);
+  border-radius:999px;padding:5px 11px;font-size:.66rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--berry);
+  backdrop-filter:blur(4px);
+}
+.card__body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.card__cat{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 7px}
+.card__name{font-family:var(--font-display);font-weight:500;font-size:1.42rem;line-height:1.15;margin:0 0 8px}
+.card__desc{font-size:.86rem;color:var(--ink-soft);margin:0 0 18px;line-height:1.5}
+.card__foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.price{font-family:var(--font-display);font-size:1.55rem;line-height:1;font-weight:500}
+.price small{display:block;font-family:var(--font-body);font-size:.68rem;letter-spacing:.04em;color:var(--ink-soft);font-weight:400;margin-top:5px}
+.add{
+  display:inline-flex;align-items:center;gap:7px;
+  border:1px solid var(--ink);background:transparent;border-radius:999px;
+  padding:10px 16px;font-size:.82rem;font-weight:500;white-space:nowrap;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.add svg{width:13px;height:13px}
+.add:hover{background:var(--ink);color:var(--cream)}
+.add.is-added{background:var(--berry);border-color:var(--berry);color:#fff}
+.grid-empty{grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:40px 0}
+
+/* ---------- story ---------- */
+.story__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,80px);align-items:start}
+.story h2{font-family:var(--font-display);font-weight:400;font-size:clamp(2rem,3.8vw,3.1rem);line-height:1.05;margin:10px 0 0}
+.story p{color:var(--ink-soft);margin:0 0 18px;font-size:.97rem;max-width:56ch}
+.story__sign{font-family:var(--font-display);font-style:italic;font-size:1.5rem;color:var(--ink);margin-top:26px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px;border-top:1px solid var(--line);padding-top:26px}
+.stats strong{display:block;font-family:var(--font-display);font-size:1.9rem;font-weight:500;line-height:1}
+.stats span{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* ---------- visit ---------- */
+.visit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.info-card{border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;background:var(--paper)}
+.info-card svg{width:24px;height:24px;color:var(--berry);margin-bottom:16px}
+.info-card h3{font-family:var(--font-display);font-size:1.35rem;font-weight:500;margin:0 0 12px}
+.info-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:.87rem}
+.info-card dt{color:var(--ink-soft)}
+.info-card dd{margin:0}
+.info-card a{border-bottom:1px solid var(--line-strong);transition:border-color .2s}
+.info-card a:hover{border-color:var(--berry)}
+.info-card .muted{color:var(--ink-soft);font-size:.82rem;margin:12px 0 0}
+
+/* ---------- footer ---------- */
+.foot{background:var(--ink);color:#D8C7B8;padding:56px 0 28px;margin-top:0}
+.foot__grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+.foot .logo__text{color:var(--cream)}
+.foot .logo__text small{color:#A08B7A}
+.foot__blurb{max-width:32ch;font-size:.86rem;color:#B7A392;margin:18px 0 0}
+.foot h4{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#A08B7A;margin:4px 0 16px;font-weight:500}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:.87rem}
+.foot ul a{color:#D8C7B8;transition:color .2s}
+.foot ul a:hover{color:#fff}
+.foot__bottom{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
+  border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-top:22px;
+  font-size:.75rem;color:#A08B7A;
+}
+
+/* ---------- cart drawer ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:60;background:rgba(30,20,14,.45);
+  opacity:0;pointer-events:none;transition:opacity .3s;
+  backdrop-filter:blur(2px);
+}
+.overlay.is-open{opacity:1;pointer-events:auto}
+.cart{
+  position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(420px,100%);
+  background:var(--cream);display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);
+  box-shadow:-24px 0 60px -30px rgba(0,0,0,.4);
+}
+.cart.is-open{transform:none}
+.cart__head{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--line)}
+.cart__head h2{font-family:var(--font-display);font-weight:500;font-size:1.6rem;margin:0}
+.icon-btn{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--line-strong);
+  background:transparent;display:grid;place-items:center;transition:background .2s,color .2s;
+}
+.icon-btn:hover{background:var(--ink);color:var(--cream)}
+.icon-btn svg{width:16px;height:16px}
+.cart__body{flex:1;overflow-y:auto;padding:8px 24px}
+.cart__body::-webkit-scrollbar{width:8px}
+.cart__body::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:8px}
+.cart-line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.cart-line__thumb{width:64px;height:64px;border-radius:10px;overflow:hidden;background:var(--cream-2)}
+.cart-line__thumb svg{width:100%;height:100%;display:block}
+.cart-line__name{font-family:var(--font-display);font-size:1.1rem;line-height:1.2;margin:0 0 4px}
+.cart-line__price{font-size:.8rem;color:var(--ink-soft)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:999px;margin-top:8px}
+.qty button{width:26px;height:26px;display:grid;place-items:center;background:none;border:0;font-size:.95rem;line-height:1;color:var(--ink-soft);border-radius:50%}
+.qty button:hover{color:var(--ink);background:var(--cream-2)}
+.qty span{min-width:24px;text-align:center;font-size:.8rem}
+.cart-line__right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.cart-line__total{font-size:.85rem;font-weight:500}
+.remove{background:none;border:0;font-size:.72rem;color:var(--ink-soft);border-bottom:1px solid transparent;padding:0}
+.remove:hover{color:var(--berry);border-color:var(--berry)}
+.cart-empty{text-align:center;padding:64px 20px}
+.cart-empty svg{width:46px;height:46px;color:var(--line-strong);margin:0 auto 18px}
+.cart-empty h3{font-family:var(--font-display);font-size:1.5rem;font-weight:500;margin:0 0 8px}
+.cart-empty p{color:var(--ink-soft);font-size:.88rem;margin:0 0 22px}
+.cart__foot{border-top:1px solid var(--line);padding:20px 24px 24px;background:var(--paper)}
+.delivery-note{font-size:.76rem;color:var(--ink-soft);margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.delivery-note::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--berry);flex-shrink:0}
+.cart__subtotal{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.cart__subtotal span{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.cart__subtotal strong{font-family:var(--font-display);font-size:1.7rem;font-weight:500}
+.cart__foot .btn{margin-bottom:10px}
+.cart__continue{display:block;text-align:center;font-size:.8rem;color:var(--ink-soft);background:none;border:0;width:100%;padding:6px}
+.cart__continue:hover{color:var(--ink)}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:90;
+  background:var(--ink);color:var(--cream);border-radius:999px;
+  padding:12px 22px;font-size:.84rem;box-shadow:0 16px 40px -16px rgba(0,0,0,.5);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);
+  text-align:center;
+}
+.toast.is-visible{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .hero__grid{grid-template-columns:1fr;gap:44px}
+  .hero__media{max-width:640px}
+  .hero__media::after{display:none}
+  .story__grid{grid-template-columns:1fr;gap:28px}
+  .visit-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .nav{display:none}
+  .burger{display:grid}
+  .foot__grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 36px)}
+  .site-head__inner{height:66px}
+  .cart-btn__label{display:none}
+  .cart-btn{padding:10px 12px}
+  .grid{grid-template-columns:1fr}
+  .section-head{flex-direction:column;align-items:flex-start;gap:20px}
+  .stats{grid-template-columns:1fr 1fr}
+  .visit-grid{grid-template-columns:1fr}
+  .hero__badge{left:12px;bottom:12px}
+  .foot__grid{grid-template-columns:1fr;gap:28px}
+  .cart__body,.cart__head,.cart__foot{padding-inline:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#cakes">Skip to cakes</a>
+
+<div class="announce">Fresh cakes every morning <span>·</span> Order 48 hours ahead <span>·</span> Free delivery over $60</div>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap site-head__inner">
+    <a class="logo" href="#top" aria-label="Helen's Bakery — home">
+      <span class="logo__mark" aria-hidden="true">H</span>
+      <span class="logo__text">Helen's Bakery<small>Small-batch cakes</small></span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="#cakes">Cakes</a>
+      <a href="#story">Our story</a>
+      <a href="#visit">Visit</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="head-actions">
+      <button class="cart-btn" id="cartOpen" aria-haspopup="dialog" aria-controls="cart" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 8h12l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H8.7a1.5 1.5 0 0 1-1.5-1.3Z"/>
+          <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+        </svg>
+        <span class="cart-btn__label">Cart</span>
+        <span class="cart-count" id="cartCount" data-empty="true">0</span>
+      </button>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#cakes">Cakes</a>
+    <a href="#story">Our story</a>
+    <a href="#visit">Visit</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Small-batch bakery · Since 2014</p>
+        <h1>Cakes worth <em>celebrating</em>.</h1>
+        <p class="hero__lead">Hand-baked with real butter, seasonal fruit and a little patience. Choose a cake and we'll have it ready for your table.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#cakes">Shop the cakes</a>
+          <a class="link-arrow" href="#story">Our story <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero__meta">
+          <span>Baked to order</span>
+          <span>48 hours notice</span>
+          <span>City-wide delivery</span>
+        </div>
+      </div>
+
+      <div class="hero__media">
+        <div id="heroArt"></div>
+        <div class="hero__badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v3M5 21h14M6 21v-6a6 6 0 0 1 12 0v6"/>
+            <path d="M6 15h12M9.5 9.5c0-1.5 2.5-3 2.5-3s2.5 1.5 2.5 3"/>
+          </svg>
+          <div><strong>Baked fresh daily</strong><span>By hand, in small batches</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CAKES ================= -->
+  <section class="section section--paper" id="cakes">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The counter</p>
+          <h2>Today's cakes</h2>
+          <p>A short list, baked to order. Every cake serves 8–12 and comes boxed with care.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter cakes by category">
+          <button class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" data-filter="Classics" aria-pressed="false">Classics</button>
+          <button class="chip" data-filter="Chocolate" aria-pressed="false">Chocolate</button>
+          <button class="chip" data-filter="Fruit" aria-pressed="false">Fruit</button>
+          <button class="chip" data-filter="Nutty" aria-pressed="false">Nutty</button>
+        </div>
+      </div>
+
+      <div class="grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= STORY ================= -->
+  <section class="section" id="story">
+    <div class="wrap story__grid">
+      <div>
+        <p class="eyebrow">Our story</p>
+        <h2>Baked by hand,<br>in small batches.</h2>
+        <p class="story__sign">— Helen</p>
+      </div>
+      <div>
+        <p>Helen's Bakery began in a small kitchen with one recipe and a stubborn belief: a cake should taste like it was made for you — because it was.</p>
+        <p>Today we bake a short list of cakes each week. No shortcuts, no preservatives, nothing from the freezer. Just butter, eggs, good chocolate and fruit from the market. If it isn't on the counter, it's because it isn't at its best yet.</p>
+        <div class="stats">
+          <div><strong>12</strong><span>Years baking</span></div>
+          <div><strong>6</strong><span>Cakes on the counter</span></div>
+          <div><strong>48h</strong><span>Made to order</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VISIT ================= -->
+  <section class="section section--paper" id="visit">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Come by</p>
+          <h2>Visit the bakery</h2>
+          <p>Pick up your cake, or stay for a slice and a coffee at the counter.</p>
+        </div>
+      </div>
+
+      <div class="visit-grid">
+        <article class="info-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+          </svg>
+          <h3>Opening hours</h3>
+          <dl>
+            <dt>Tue – Fri</dt><dd>9:00 – 18:00</dd>
+            <dt>Saturday</dt><dd>9:00 – 17:00</dd>
+            <dt>Sunday</dt><dd>10:00 – 15:00</dd>
+            <dt>Monday</dt><dd>Closed</dd>
+          </dl>
+          <p class="muted">Cake collection until 30 minutes before closing.</p>
+        </article>
+
+        <article class="info-card" id="contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/>
+          </svg>
+          <h3>Find us</h3>
+          <dl>
+            <dt>Address</dt><dd>14 Orchard Lane<br>Old Town</dd>
+            <dt>Phone</dt><dd><a href="tel:+15550142280">+1 555 014 2280</a></dd>
+            <dt>Email</dt><dd><a href="mailto:hello@helensbakery.com">hello@helensbakery.com</a></dd>
+          </dl>
+          <p class="muted">Two minutes from the market square.</p>
+        </article>
+
+        <article class="info-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19V9.5L12 4l8 5.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M9 20v-6h6v6"/>
+          </svg>
+          <h3>Order ahead</h3>
+          <p class="muted" style="margin-top:0">Cakes are made to order, so please give us 48 hours. Larger celebration cakes and dietary versions are best arranged by phone or email.</p>
+          <p class="muted">Delivery within the city is free on orders over $60.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <a class="logo" href="#top" aria-label="Helen's Bakery — home">
+          <span class="logo__mark" aria-hidden="true">H</span>
+          <span class="logo__text">Helen's Bakery<small>Small-batch cakes</small></span>
+        </a>
+        <p class="foot__blurb">Butter, eggs, good chocolate and fruit from the market. Baked by hand, six days a week.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#cakes">All cakes</a></li>
+          <li><a href="#cakes">Classics</a></li>
+          <li><a href="#cakes">Chocolate</a></li>
+          <li><a href="#cakes">Fruit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Bakery</h4>
+        <ul>
+          <li><a href="#story">Our story</a></li>
+          <li><a href="#visit">Visit us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="#top">Instagram</a></li>
+          <li><a href="#top">Facebook</a></li>
+          <li><a href="#top">Pinterest</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <span>© 2026 Helen's Bakery. Baked with butter and patience.</span>
+      <span>Mockup for review — not a live shop.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= CART ================= -->
+<div class="overlay" id="overlay"></div>
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+  <div class="cart__head">
+    <h2 id="cartTitle">Your cart</h2>
+    <button class="icon-btn" id="cartClose" aria-label="Close cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="cart__body" id="cartBody"></div>
+  <div class="cart__foot" id="cartFoot">
+    <p class="delivery-note" id="deliveryNote"></p>
+    <div class="cart__subtotal"><span>Subtotal</span><strong id="cartTotal">$0</strong></div>
+    <button class="btn btn--primary btn--block" id="checkout">Checkout</button>
+    <button class="cart__continue" id="continueShopping">Continue shopping</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- data ---------- */
+  var CURRENCY = "$";
+  var FREE_DELIVERY_OVER = 60;
+
+  var products = [
+    { id:"victoria",  name:"Victoria Sponge",      cat:"Classics",  price:28, serves:10, topping:"strawberry", desc:"Vanilla sponge, strawberry jam and vanilla bean cream." },
+    { id:"chocolate", name:"Dark Chocolate Truffle", cat:"Chocolate", price:34, serves:12, topping:"chocolate", desc:"Three layers of 70% chocolate sponge with silky ganache.", tag:"Bestseller" },
+    { id:"lemon",     name:"Lemon & Elderflower",  cat:"Fruit",     price:30, serves:10, topping:"lemon",      desc:"Lemon curd, elderflower mascarpone and candied citrus." },
+    { id:"pistachio", name:"Pistachio & Raspberry", cat:"Fruit",    price:36, serves:10, topping:"mixed",      desc:"Pistachio sponge, raspberry compote and mascarpone." , tag:"New" },
+    { id:"caramel",   name:"Salted Caramel Pecan", cat:"Nutty",     price:32, serves:12, topping:"pecan",      desc:"Brown-butter sponge, salted caramel and toasted pecans." },
+    { id:"redvelvet", name:"Red Velvet",           cat:"Classics",  price:32, serves:10, topping:"crumb",      desc:"Cocoa crumb, tangy cream cheese frosting, velvet crumbs." }
+  ];
+
+  /* ---------- cake illustrations (replace with photography later) ---------- */
+  var ART = {
+    victoria:  { bg:"#F6E8D7", bg2:"#EEDCC6", sponge:"#EBC896", sponge2:"#DDB37B", frosting:"#FFF9F0", accent:"#B33A38", leaf:"#7C8F5A" },
+    chocolate: { bg:"#EFE3D9", bg2:"#E3D2C4", sponge:"#4A2C22", sponge2:"#351E17", frosting:"#6B4436", accent:"#2A1712", leaf:"#7C8F5A" },
+    lemon:     { bg:"#F8F1DC", bg2:"#F1E4C3", sponge:"#F2DA95", sponge2:"#E4C877", frosting:"#FCF6E6", accent:"#DDB13A", leaf:"#8A9A5B" },
+    pistachio: { bg:"#EEF1E5", bg2:"#E1E7D3", sponge:"#CBD5AA", sponge2:"#B8C58F", frosting:"#F3F6E9", accent:"#BE4359", leaf:"#7F9455" },
+    caramel:   { bg:"#F5E7D5", bg2:"#ECD8C0", sponge:"#DCA76C", sponge2:"#CC9152", frosting:"#F0D3AC", accent:"#A96C28", leaf:"#8A7B4F" },
+    redvelvet: { bg:"#F4E4DF", bg2:"#EAD3CD", sponge:"#8E2F2F", sponge2:"#742323", frosting:"#FCF5EC", accent:"#5E1C1C", leaf:"#7C8F5A" }
+  };
+
+  var CARD_SPOTS   = [[-.34,-.04],[-.02,-.26],[.32,-.02],[-.2,.26],[.22,.28],[.46,.14],[-.46,.16]];
+  var HERO_TOP     = [[-.3,.02],[.02,-.22],[.34,.04],[-.1,.3]];
+  var HERO_GARNISH = [[-.86,.40,"strawberry"],[-.44,.60,"dollop"],[0,.66,"strawberry"],[.44,.60,"dollop"],[.86,.40,"strawberry"]];
+
+  var artSeq = 0;
+  function round(n){ return Math.round(n * 10) / 10; }
+
+  function topping(type, x, y, a, i){
+    switch(type){
+      case "strawberry":
+        return '<g><circle cx="'+x+'" cy="'+y+'" r="8" fill="'+a.accent+'"/>' +
+          '<path d="M'+(x-6)+','+(y-5)+' l6,-5 l6,5 z" fill="'+a.leaf+'"/>' +
+          '<circle cx="'+(x-2.5)+'" cy="'+(y-1)+'" r="1.6" fill="#fff" opacity=".35"/></g>';
+      case "raspberry":
+        return '<g fill="'+a.accent+'">' +
+          '<circle cx="'+x+'" cy="'+y+'" r="5"/>' +
+          '<circle cx="'+(x-5)+'" cy="'+(y+3)+'" r="4"/>' +
+          '<circle cx="'+(x+5)+'" cy="'+(y+3)+'" r="4"/>' +
+          '<circle cx="'+x+'" cy="'+(y+5)+'" r="3.6"/></g>';
+      case "lemon":
+        return '<g><circle cx="'+x+'" cy="'+y+'" r="11" fill="'+a.accent+'"/>' +
+          '<circle cx="'+x+'" cy="'+y+'" r="8.6" fill="#FBF0C4"/>' +
+          '<path d="M'+x+','+(y-8.6)+' L'+x+','+(y+8.6)+' M'+(x-8.6)+','+y+' L'+(x+8.6)+','+y+' M'+(x-6)+','+(y-6)+' L'+(x+6)+','+(y+6)+' M'+(x+6)+','+(y-6)+' L'+(x-6)+','+(y+6)+'" stroke="'+a.accent+'" stroke-width="1.2" opacity=".55"/></g>';
+      case "chocolate":
+        return '<g fill="none" stroke="'+a.accent+'" stroke-width="5" stroke-linecap="round">' +
+          '<path d="M'+(x-9)+','+y+' q9,-13 18,0"/>' +
+          '<path d="M'+(x-5)+','+(y+7)+' q7,-10 14,0"/></g>';
+      case "pecan":
+        return '<g><ellipse cx="'+x+'" cy="'+y+'" rx="9" ry="5.6" fill="'+a.accent+'" transform="rotate('+(i%2?18:-18)+' '+x+' '+y+')"/>' +
+          '<ellipse cx="'+x+'" cy="'+y+'" rx="5.6" ry="3" fill="#E7C79C" opacity=".6" transform="rotate('+(i%2?18:-18)+' '+x+' '+y+')"/></g>';
+      case "pistachio":
+        return '<g><ellipse cx="'+x+'" cy="'+y+'" rx="5" ry="3.6" fill="'+a.leaf+'" transform="rotate('+(i%2?25:-25)+' '+x+' '+y+')"/>' +
+          '<ellipse cx="'+x+'" cy="'+y+'" rx="2.6" ry="1.6" fill="#DDE6B8" opacity=".8" transform="rotate('+(i%2?25:-25)+' '+x+' '+y+')"/></g>';
+      case "crumb":
+        return '<g fill="'+a.accent+'" opacity=".85"><circle cx="'+x+'" cy="'+y+'" r="3.4"/>' +
+          '<circle cx="'+(x+7)+'" cy="'+(y+4)+'" r="2.2"/><circle cx="'+(x-6)+'" cy="'+(y+5)+'" r="1.8"/></g>';
+      case "dollop":
+        var dollop = '<circle cx="'+x+'" cy="'+y+'" r="9"/>' +
+          '<circle cx="'+(x-5.5)+'" cy="'+(y-5.5)+'" r="6"/>' +
+          '<circle cx="'+(x+5.5)+'" cy="'+(y-5.5)+'" r="5.5"/>' +
+          '<circle cx="'+x+'" cy="'+(y-9)+'" r="4"/>';
+        return '<g transform="translate(1,3)" fill="#2B1D16" opacity=".07">' + dollop + '</g>' +
+          '<g fill="'+a.frosting+'">' + dollop + '</g>';
+      case "sprig":
+        return '<g fill="none" stroke="'+a.leaf+'" stroke-width="2.4" stroke-linecap="round">' +
+          '<path d="M'+x+','+y+' q2,-14 8,-22"/>' +
+          '<path d="M'+(x+3)+','+(y-9)+' q-7,-2 -10,-7"/>' +
+          '<path d="M'+(x+5)+','+(y-14)+' q7,-1 9,-6"/>' +
+          '<path d="M'+(x+7)+','+(y-19)+' q-5,-3 -6,-8"/></g>';
+    }
+    return '';
+  }
+
+  function tier(cx, topY, w, h, a, topType, spots){
+    var x = cx - w / 2, bottom = topY + h;
+    var rx = w / 2, ry = Math.max(14, w * 0.105);
+    var body = 'M'+x+','+topY+' L'+x+','+(bottom-14)+' Q'+x+','+bottom+' '+(x+14)+','+bottom+
+      ' L'+(x+w-14)+','+bottom+' Q'+(x+w)+','+bottom+' '+(x+w)+','+(bottom-14)+' L'+(x+w)+','+topY+' Z';
+
+    var step = w / 6;
+    var drip = 'M'+x+','+topY+' L'+(x+w)+','+topY+' L'+(x+w)+','+(topY+h*0.15);
+    for (var k = 0; k < 6; k++) drip += ' q-'+(step/2)+','+(h*0.085)+' -'+step+',0';
+    drip += ' Z';
+
+    var stripes = '';
+    [0.38, 0.66].forEach(function(f){
+      var sy = topY + h * f;
+      stripes += '<rect x="'+x+'" y="'+sy+'" width="'+w+'" height="'+(h*0.05)+'" fill="'+a.frosting+'" opacity=".9"/>';
+      stripes += '<rect x="'+x+'" y="'+(sy+h*0.05)+'" width="'+w+'" height="1.5" fill="'+a.sponge2+'" opacity=".5"/>';
+    });
+
+    var tops = '';
+    spots.forEach(function(s, i){
+      var type = s[2] || topType;
+      if (type === "mixed") type = i % 2 ? "pistachio" : "raspberry";
+      tops += topping(type, round(cx + rx*s[0]), round(topY + ry*s[1]), a, i);
+    });
+    if (topType === "crumb") tops += topping("dollop", cx, topY - 3, a, 0);
+
+    return '<g><path d="'+body+'" fill="'+a.sponge+'"/>' + stripes +
+      '<path d="'+drip+'" fill="'+a.frosting+'"/>' +
+      '<ellipse cx="'+cx+'" cy="'+topY+'" rx="'+rx+'" ry="'+ry+'" fill="'+a.frosting+'"/>' +
+      tops + '</g>';
+  }
+
+  function cardArt(p){
+    var a = ART[p.id];
+    var uid = "cake" + (++artSeq);
+    return '<svg viewBox="0 0 600 600" aria-hidden="true" preserveAspectRatio="xMidYMid slice">' +
+      '<defs><linearGradient id="'+uid+'" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="'+a.bg+'"/><stop offset="1" stop-color="'+a.bg2+'"/></linearGradient></defs>' +
+      '<rect width="600" height="600" fill="url(#'+uid+')"/>' +
+      '<circle cx="300" cy="268" r="212" fill="#FFFFFF" opacity=".34"/>' +
+      '<circle cx="300" cy="268" r="150" fill="#FFFFFF" opacity=".2"/>' +
+      '<ellipse cx="300" cy="505" rx="208" ry="30" fill="#2B1D16" opacity=".10"/>' +
+      '<ellipse cx="300" cy="478" rx="206" ry="38" fill="#FFFDFA"/>' +
+      '<ellipse cx="300" cy="482" rx="176" ry="26" fill="none" stroke="#2B1D16" stroke-opacity=".07"/>' +
+      tier(300, 250, 246, 196, a, p.topping, CARD_SPOTS) +
+      '<g opacity=".5" fill="'+a.accent+'"><circle cx="150" cy="497" r="2.5"/><circle cx="452" cy="503" r="2"/><circle cx="430" cy="492" r="1.6"/></g>' +
+      '</svg>';
+  }
+
+  function heroArt(){
+    var a = ART.victoria;
+    return '<svg viewBox="0 0 900 760" role="img" aria-labelledby="heroArtTitle" preserveAspectRatio="xMidYMid slice">' +
+      '<title id="heroArtTitle">A two-tier celebration cake on a ceramic cake stand</title>' +
+      '<defs><linearGradient id="heroBg" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#F8EDDF"/><stop offset="1" stop-color="#EAD4BD"/></linearGradient></defs>' +
+      '<rect width="900" height="760" fill="url(#heroBg)"/>' +
+      '<path d="M170,730 L170,345 A280,280 0 0 1 730,345 L730,730 Z" fill="#FCF6ED" opacity=".85"/>' +
+      '<circle cx="450" cy="330" r="268" fill="#FFFFFF" opacity=".28"/>' +
+      '<rect x="0" y="712" width="900" height="48" fill="#E5CEB6"/>' +
+      '<ellipse cx="450" cy="712" rx="240" ry="22" fill="#2B1D16" opacity=".10"/>' +
+      '<ellipse cx="450" cy="694" rx="152" ry="24" fill="#FFFDFA"/>' +
+      '<path d="M430,580 h40 v114 h-40 Z" fill="#F6EDE1"/>' +
+      '<path d="M462,580 h8 v114 h-8 Z" fill="#2B1D16" opacity=".05"/>' +
+      '<ellipse cx="450" cy="575" rx="250" ry="44" fill="#FFFDFA"/>' +
+      '<ellipse cx="450" cy="580" rx="220" ry="34" fill="none" stroke="#2B1D16" stroke-opacity=".07"/>' +
+      tier(450, 350, 440, 190, a, "dollop", HERO_GARNISH) +
+      tier(450, 185, 270, 165, a, "strawberry", HERO_TOP) +
+      topping("strawberry", 330, 598, a, 3) +
+      topping("strawberry", 604, 594, a, 4) +
+      '<g fill="#2B1D16" opacity=".16"><circle cx="205" cy="250" r="3"/><circle cx="700" cy="300" r="2.4"/><circle cx="180" cy="520" r="2.2"/></g>' +
+      '</svg>';
+  }
+
+  var money = function(n){ return CURRENCY + n; };
+  var byId = function(id){ return products.filter(function(p){ return p.id === id; })[0]; };
+
+  /* ---------- elements ---------- */
+  var grid        = document.getElementById("productGrid");
+  var cart        = document.getElementById("cart");
+  var overlay     = document.getElementById("overlay");
+  var cartBody    = document.getElementById("cartBody");
+  var cartFoot    = document.getElementById("cartFoot");
+  var cartTotal   = document.getElementById("cartTotal");
+  var cartCount   = document.getElementById("cartCount");
+  var deliveryNote= document.getElementById("deliveryNote");
+  var cartOpen    = document.getElementById("cartOpen");
+  var cartClose   = document.getElementById("cartClose");
+  var continueBtn = document.getElementById("continueShopping");
+  var checkoutBtn = document.getElementById("checkout");
+  var toastEl     = document.getElementById("toast");
+  var header      = document.getElementById("siteHead");
+  var burger      = document.getElementById("burger");
+  var mobileMenu  = document.getElementById("mobileMenu");
+
+  /* ---------- state ---------- */
+  var cartItems = {};   // id -> qty
+  var activeFilter = "all";
+  var lastFocused = null;
+  var toastTimer = null;
+
+  /* ---------- render products ---------- */
+  function renderProducts(){
+    var list = products.filter(function(p){ return activeFilter === "all" || p.cat === activeFilter; });
+
+    if (!list.length){
+      grid.innerHTML = '<p class="grid-empty">No cakes in this category today.</p>';
+      return;
+    }
+
+    grid.innerHTML = list.map(function(p){
+      return '' +
+      '<article class="card">' +
+        '<div class="card__media">' +
+          (p.tag ? '<span class="tag">' + p.tag + '</span>' : '') +
+          cardArt(p) +
+        '</div>' +
+        '<div class="card__body">' +
+          '<p class="card__cat">' + p.cat + '</p>' +
+          '<h3 class="card__name">' + p.name + '</h3>' +
+          '<p class="card__desc">' + p.desc + '</p>' +
+          '<div class="card__foot">' +
+            '<div class="price">' + money(p.price) + '<small>Serves ' + p.serves + '</small></div>' +
+            '<button class="add" data-add="' + p.id + '" aria-label="Add ' + p.name + ' to cart">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>' +
+              '<span>Add to cart</span>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  }
+
+  /* ---------- cart ---------- */
+  function cartEntries(){
+    return Object.keys(cartItems).map(function(id){
+      return { product: byId(id), qty: cartItems[id] };
+    }).filter(function(e){ return e.product && e.qty > 0; });
+  }
+
+  function subtotal(){
+    return cartEntries().reduce(function(sum, e){ return sum + e.product.price * e.qty; }, 0);
+  }
+
+  function itemCount(){
+    return cartEntries().reduce(function(sum, e){ return sum + e.qty; }, 0);
+  }
+
+  function renderCart(){
+    var entries = cartEntries();
+    var count = itemCount();
+    var total = subtotal();
+
+    /* badge */
+    cartCount.textContent = count;
+    cartCount.dataset.empty = count === 0 ? "true" : "false";
+    cartOpen.setAttribute("aria-label", count ? "Open cart, " + count + " item" + (count === 1 ? "" : "s") : "Open cart");
+
+    /* body */
+    if (!entries.length){
+      cartBody.innerHTML =
+        '<div class="cart-empty">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="M6 8h12l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H8.7a1.5 1.5 0 0 1-1.5-1.3Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>' +
+          '</svg>' +
+          '<h3>Your cart is empty</h3>' +
+          '<p>Pick a cake from the counter and we\'ll take it from there.</p>' +
+          '<button class="btn btn--ghost" data-browse>Browse the cakes</button>' +
+        '</div>';
+      cartFoot.hidden = true;
+      cartTotal.textContent = money(0);
+    } else {
+      cartBody.innerHTML = entries.map(function(e){
+        var p = e.product;
+        return '' +
+        '<div class="cart-line">' +
+          '<div class="cart-line__thumb">' + cardArt(p) + '</div>' +
+          '<div>' +
+            '<p class="cart-line__name">' + p.name + '</p>' +
+            '<p class="cart-line__price">' + money(p.price) + ' each</p>' +
+            '<div class="qty">' +
+              '<button data-dec="' + p.id + '" aria-label="Decrease quantity of ' + p.name + '">−</button>' +
+              '<span aria-label="Quantity">' + e.qty + '</span>' +
+              '<button data-inc="' + p.id + '" aria-label="Increase quantity of ' + p.name + '">+</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="cart-line__right">' +
+            '<span class="cart-line__total">' + money(p.price * e.qty) + '</span>' +
+            '<button class="remove" data-remove="' + p.id + '">Remove</button>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+      cartFoot.hidden = false;
+      cartTotal.textContent = money(total);
+
+      if (total >= FREE_DELIVERY_OVER){
+        deliveryNote.textContent = "Free delivery unlocked — nice choice.";
+      } else {
+        deliveryNote.textContent = money(FREE_DELIVERY_OVER - total) + " away from free delivery.";
+      }
+    }
+
+    /* keep footer state consistent */
+    cartFoot.hidden = !entries.length;
+  }
+
+  function addToCart(id, btn){
+    cartItems[id] = (cartItems[id] || 0) + 1;
+    renderCart();
+
+    cartCount.classList.remove("bump");
+    void cartCount.offsetWidth;
+    cartCount.classList.add("bump");
+
+    if (btn){
+      var label = btn.querySelector("span");
+      var original = label.textContent;
+      btn.classList.add("is-added");
+      label.textContent = "Added ✓";
+      setTimeout(function(){
+        btn.classList.remove("is-added");
+        label.textContent = original;
+      }, 1200);
+    }
+
+    var p = byId(id);
+    showToast(p.name + " added to your cart");
+  }
+
+  /* ---------- toast ---------- */
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("is-visible"); }, 2200);
+  }
+
+  /* ---------- drawer ---------- */
+  function openCart(){
+    lastFocused = document.activeElement;
+    cart.classList.add("is-open");
+    overlay.classList.add("is-open");
+    cart.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    cartClose.focus();
+  }
+
+  function closeCart(){
+    cart.classList.remove("is-open");
+    overlay.classList.remove("is-open");
+    cart.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+
+  /* ---------- events ---------- */
+  grid.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-add]");
+    if (btn) addToCart(btn.dataset.add, btn);
+  });
+
+  cartBody.addEventListener("click", function(e){
+    var el = e.target.closest("button");
+    if (!el) return;
+    var id = el.dataset.inc || el.dataset.dec || el.dataset.remove;
+
+    if (el.dataset.inc){ cartItems[id] += 1; renderCart(); }
+    else if (el.dataset.dec){
+      cartItems[id] -= 1;
+      if (cartItems[id] <= 0) delete cartItems[id];
+      renderCart();
+    }
+    else if (el.dataset.remove){ delete cartItems[id]; renderCart(); }
+    else if (el.hasAttribute("data-browse")){
+      closeCart();
+      document.getElementById("cakes").scrollIntoView({ behavior: "smooth" });
+    }
+  });
+
+  document.querySelectorAll("[data-filter]").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      activeFilter = chip.dataset.filter;
+      document.querySelectorAll("[data-filter]").forEach(function(c){
+        c.classList.toggle("is-active", c === chip);
+        c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+      });
+      renderProducts();
+    });
+  });
+
+  cartOpen.addEventListener("click", openCart);
+  cartClose.addEventListener("click", closeCart);
+  overlay.addEventListener("click", closeCart);
+  continueBtn.addEventListener("click", closeCart);
+  checkoutBtn.addEventListener("click", function(){
+    showToast("Demo only — checkout isn't wired up yet.");
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && cart.classList.contains("is-open")) closeCart();
+
+    /* simple focus trap while the drawer is open */
+    if (e.key === "Tab" && cart.classList.contains("is-open")){
+      var focusables = cart.querySelectorAll('button, a[href], input, [tabindex]:not([tabindex="-1"])');
+      if (!focusables.length) return;
+      var first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+
+  burger.addEventListener("click", function(){
+    var open = mobileMenu.classList.toggle("is-open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+
+  mobileMenu.addEventListener("click", function(e){
+    if (e.target.closest("a")){
+      mobileMenu.classList.remove("is-open");
+      burger.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  var onScroll = function(){
+    header.classList.toggle("is-scrolled", window.scrollY > 8);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- init ---------- */
+  document.getElementById("heroArt").innerHTML = heroArt();
+  renderProducts();
+  renderCart();
+})();
+</script>
+</body>
+</html>

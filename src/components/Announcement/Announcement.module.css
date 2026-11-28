@@ -1,0 +1,13 @@
+.bar {
+  padding: 9px 16px;
+  background: var(--ink);
+  color: #efe3d6;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.bar span {
+  color: #c9a98f;
+}

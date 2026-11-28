@@ -1,0 +1,144 @@
+.hero {
+  padding: clamp(40px, 6vw, 74px) 0 clamp(48px, 7vw, 86px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.title {
+  margin: 0 0 24px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.7rem, 5.8vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+.title em {
+  color: var(--berry);
+  font-style: italic;
+}
+
+.lead {
+  max-width: 46ch;
+  margin: 0 0 32px;
+  color: var(--ink-soft);
+  font-size: 1.03rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+  margin-bottom: 38px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+}
+
+.meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meta span::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--berry);
+}
+
+.media {
+  position: relative;
+}
+
+.media > img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.media::after {
+  content: '';
+  position: absolute;
+  inset: 16px -16px -16px 16px;
+  z-index: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.badge {
+  position: absolute;
+  left: -18px;
+  bottom: 26px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 260px;
+  padding: 13px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 14px 30px -18px rgba(43, 29, 22, 0.5);
+}
+
+.badge > svg {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  color: var(--berry);
+}
+
+.badge strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.badge span {
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .media {
+    max-width: 640px;
+  }
+
+  .media::after {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .badge {
+    left: 12px;
+    bottom: 12px;
+  }
+}
