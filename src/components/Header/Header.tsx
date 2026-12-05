@@ -5,8 +5,8 @@ import styles from './Header.module.css';
 
 const NAV_LINKS = [
   { href: '#cakes', label: 'Меню' },
-  { href: '#delivery', label: 'Доставка' },
   { href: '#order', label: 'Как заказать' },
+  { href: '#delivery', label: 'Доставка' },
 ];
 
 export function Header() {
