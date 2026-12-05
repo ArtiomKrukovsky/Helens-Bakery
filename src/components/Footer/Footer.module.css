@@ -48,6 +48,10 @@
   color: #fff;
 }
 
+.plain {
+  color: #b7a392;
+}
+
 .linkButton {
   padding: 0;
   border: 0;

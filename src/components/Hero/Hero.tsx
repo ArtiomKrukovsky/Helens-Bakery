@@ -7,11 +7,11 @@ export function Hero() {
         <div>
           <p className="eyebrow">Десерты на заказ</p>
           <h1 className={styles.title}>
-            Десерты, достойные <em>праздника</em>.
+            Сладкому подарку <em>повод не нужен</em>.
           </h1>
           <p className={styles.lead}>
-            Пеку вручную на заказ: сливочное масло, сезонные фрукты и немного терпения. Выберите
-            десерт — испеку его к вашему столу.
+            Торты, пирожные и тарталетки ручной работы. Пеку на заказ в Гродно — к празднику или
+            просто так.
           </p>
           <div className={styles.actions}>
             <a className="btn btnPrimary" href="#cakes">
@@ -20,11 +20,6 @@ export function Hero() {
             <a className="linkArrow" href="#story">
               Моя история <span aria-hidden="true">→</span>
             </a>
-          </div>
-          <div className={styles.meta}>
-            <span>Под заказ</span>
-            <span>Ручная работа</span>
-            <span>Доставка по городу</span>
           </div>
         </div>
 
@@ -38,8 +33,8 @@ export function Hero() {
           <div className={styles.badge}>
             <CakeIcon />
             <div>
-              <strong>Ручная работа</strong>
-              <span>Каждый десерт — под заказ</span>
+              <strong>Я Алёна, ваш кондитер</strong>
+              <span>Пеку на заказ в Гродно</span>
             </div>
           </div>
         </div>

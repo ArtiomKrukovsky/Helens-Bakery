@@ -28,9 +28,9 @@ src/
                      # HowToOrder, Delivery, Footer
   components/art/    # SVG-иллюстрации десертов (CakeCardArt, HeroCakeArt)
   context/           # корзина (useReducer + localStorage) и тосты
-  data/products.ts   # десерты, цены, категории, минимальный заказ
-  lib/format.ts      # формат цены
-  config.ts          # ссылки на Instagram и Telegram, email
+  data/products.ts   # десерты, цены за кг и за штуку, категории, минимум
+  lib/format.ts      # формат цены и количества
+  config.ts          # ссылка на Instagram
   styles/global.css  # токены, сброс, общие примитивы
 public/
   images/products/   # фото десертов
@@ -39,8 +39,8 @@ public/
 
 ## Что стоит заменить перед публикацией
 
-- `src/config.ts`: ссылки на Instagram и Telegram, email.
-- `src/data/products.ts`: состав, цены, вес, минимальный заказ. Валюта — белорусский рубль (`Br`).
+- `src/config.ts`: ссылка на Instagram.
+- `src/data/products.ts`: состав, цены за килограмм и за штуку, минимальный заказ. Валюта — белорусский рубль (`Br`).
 - `src/components/Delivery`: условия самовывоза и доставки, стоимость и адрес.
 - Фотографии: каталог перенесён из `D:\Projects\Angular\Confectionery-UI`. Локально лежат только
   4 фото (`public/images/products/`), остальные 5 ссылок в исходном проекте отдают 404 — для них

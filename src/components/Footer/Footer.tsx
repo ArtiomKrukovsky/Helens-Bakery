@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, INSTAGRAM_URL, TELEGRAM_URL } from '../../config';
+import { INSTAGRAM_URL } from '../../config';
 import type { CategoryId } from '../../types';
 import { Logo } from '../Logo/Logo';
 import styles from './Footer.module.css';
@@ -17,7 +17,8 @@ export function Footer({ onSelectCategory }: FooterProps) {
               <Logo tone="light" />
             </a>
             <p className={styles.blurb}>
-              Десерты ручной работы на заказ. Пеку и доставляю по городу.
+              Сладкому подарку повод не нужен. Торты, пирожные и тарталетки ручной работы — пеку
+              на заказ в Гродно.
             </p>
           </div>
 
@@ -64,28 +65,22 @@ export function Footer({ onSelectCategory }: FooterProps) {
           </nav>
 
           <div>
-            <h2 className={styles.heading}>Связаться</h2>
+            <h2 className={styles.heading}>Заказ</h2>
             <ul className={styles.list}>
               <li>
                 <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener">
-                  Instagram
+                  Instagram · Direct
                 </a>
               </li>
-              <li>
-                <a href={TELEGRAM_URL} target="_blank" rel="noreferrer noopener">
-                  Telegram
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-              </li>
+              <li className={styles.plain}>Гродно, Беларусь</li>
+              <li className={styles.plain}>Самовывоз и доставка</li>
             </ul>
           </div>
         </div>
 
         <div className={styles.bottom}>
           <span>© 2026 Helen's Bakery. Испечено с маслом и терпением.</span>
-          <span>Заказы — в Instagram.</span>
+          <span>Гродно · Заказы — в Instagram.</span>
         </div>
       </div>
     </footer>
