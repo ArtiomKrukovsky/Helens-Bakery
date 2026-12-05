@@ -19,6 +19,15 @@ npm run lint
 - No `backdrop-filter` or scroll-driven header effects; solid backgrounds and a stable scrollbar.
 - Discuss new functionality before implementing it.
 
+## Specs
+
+- Work through OpenSpec: propose a change before implementing new functionality, review the
+  proposal, specs and tasks, then apply and archive.
+- Artifacts live in `openspec/`; project context is in `openspec/config.yaml`.
+- Skills live in `.agents/skills/`: `/openspec-propose`, `/openspec-apply-change`,
+  `/openspec-archive-change`.
+- Keep artifacts in Russian; structural headings and SHALL/MUST stay in English.
+
 ## Code quality
 
 - Follow the patterns already in the codebase; keep components small and focused.
