@@ -13,6 +13,13 @@
   line-height: 1.05;
 }
 
+.sign {
+  margin-top: 26px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.5rem;
+}
+
 .text {
   max-width: 56ch;
   margin: 0 0 18px;

@@ -17,8 +17,7 @@ export function Footer({ onSelectCategory }: FooterProps) {
               <Logo tone="light" />
             </a>
             <p className={styles.blurb}>
-              Сладкому подарку повод не нужен. Торты, пирожные и тарталетки ручной работы — пеку
-              на заказ в Гродно.
+              Сладкому подарку повод не нужен. Торты, пирожные и тарталетки ручной работы.
             </p>
           </div>
 
@@ -63,24 +62,18 @@ export function Footer({ onSelectCategory }: FooterProps) {
               </li>
             </ul>
           </nav>
-
-          <div>
-            <h2 className={styles.heading}>Заказ</h2>
-            <ul className={styles.list}>
-              <li>
-                <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener">
-                  Instagram · Direct
-                </a>
-              </li>
-              <li className={styles.plain}>Гродно, Беларусь</li>
-              <li className={styles.plain}>Самовывоз и доставка</li>
-            </ul>
-          </div>
         </div>
 
         <div className={styles.bottom}>
           <span>© 2026 Helen's Bakery. Испечено с маслом и терпением.</span>
-          <span>Гродно · Заказы — в Instagram.</span>
+          <a
+            className={styles.contact}
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            Написать в Instagram <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </footer>

@@ -34,7 +34,7 @@ export function Hero() {
             <CakeIcon />
             <div>
               <strong>Я Алёна, ваш кондитер</strong>
-              <span>Пеку на заказ в Гродно</span>
+              <span>Пеку на заказ</span>
             </div>
           </div>
         </div>
