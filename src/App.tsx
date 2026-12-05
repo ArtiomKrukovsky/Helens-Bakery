@@ -7,7 +7,6 @@ import { Header } from './components/Header/Header';
 import { Hero } from './components/Hero/Hero';
 import { HowToOrder } from './components/HowToOrder/HowToOrder';
 import { ProductGrid } from './components/ProductGrid/ProductGrid';
-import { Story } from './components/Story/Story';
 import { CartProvider } from './context/CartProvider';
 import { ToastProvider } from './context/ToastProvider';
 import type { CategoryId } from './types';
@@ -33,7 +32,6 @@ export default function App() {
         <main>
           <Hero />
           <ProductGrid activeCategory={activeCategory} onCategoryChange={setActiveCategory} />
-          <Story />
           <HowToOrder />
           <Delivery />
         </main>
