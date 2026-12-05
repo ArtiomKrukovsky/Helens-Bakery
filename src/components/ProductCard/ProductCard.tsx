@@ -26,8 +26,8 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className={styles.card}>
       <div className={styles.media}>
-        {product.isOrderCountLimited && (
-          <span className={styles.badge}>от {product.minimumOrderCount} шт.</span>
+        {product.pricing === 'perPiece' && product.isOrderCountLimited && (
+          <span className={styles.badge}>от {product.minQuantity} шт.</span>
         )}
 
         {product.image ? (
@@ -44,8 +44,16 @@ export function ProductCard({ product }: { product: Product }) {
 
         <div className={styles.footer}>
           <div className={styles.price}>
-            {formatPrice(product.price)}
-            <small>{product.weight} г</small>
+            {product.pricing === 'perKg'
+              ? `${formatPrice(product.price)}/кг`
+              : formatPrice(product.price)}
+            <small>
+              {product.pricing === 'perKg'
+                ? 'вес от 1 кг'
+                : product.weight
+                  ? `${product.weight} г за шт.`
+                  : 'за шт.'}
+            </small>
           </div>
 
           <button

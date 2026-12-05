@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { INSTAGRAM_URL } from '../../config';
 import { useCart } from '../../context/cartContext';
 import { useToast } from '../../context/toastContext';
-import { formatPrice } from '../../lib/format';
+import { formatPrice, formatQuantity } from '../../lib/format';
 import { CakeCardArt } from '../art/CakeArt';
 import styles from './CartDrawer.module.css';
 
@@ -73,7 +73,10 @@ export function CartDrawer() {
 
   async function handleCopyOrder() {
     const order = [
-      ...lines.map((line) => `${line.product.name} × ${line.quantity}`),
+      ...lines.map(
+        (line) =>
+          `${line.product.name} — ${formatQuantity(line.quantity, line.product.pricing)}`,
+      ),
       `Итого: ${formatPrice(subtotal)}`,
     ].join('\n');
 
@@ -164,17 +167,21 @@ export function CartDrawer() {
 
                 <div>
                   <p className={styles.name}>{line.product.name}</p>
-                  <p className={styles.each}>{formatPrice(line.product.price)} за шт.</p>
+                  <p className={styles.each}>
+                    {line.product.pricing === 'perKg'
+                      ? `${formatPrice(line.product.price)} за кг`
+                      : `${formatPrice(line.product.price)} за шт.`}
+                  </p>
                   <div className={styles.qty}>
                     <button
                       type="button"
                       onClick={() => decrement(line.product.id)}
-                      disabled={line.quantity <= line.product.minimumOrderCount}
+                      disabled={line.quantity <= line.product.minQuantity}
                       aria-label={`Уменьшить количество «${line.product.name}»`}
                     >
                       −
                     </button>
-                    <span>{line.quantity}</span>
+                    <span>{formatQuantity(line.quantity, line.product.pricing)}</span>
                     <button
                       type="button"
                       onClick={() => increment(line.product.id)}

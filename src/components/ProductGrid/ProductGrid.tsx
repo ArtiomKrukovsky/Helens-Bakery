@@ -26,7 +26,8 @@ export function ProductGrid({ activeCategory, onCategoryChange }: ProductGridPro
             <p className="eyebrow">Витрина</p>
             <h2 className="sectionTitle">Моё меню</h2>
             <p className="sectionLead">
-              Торты, пирожные и тарталетки — всё под заказ. Вес и цена указаны для каждой позиции.
+              Торты — по весу, цена за килограмм. Пирожные и тарталетки — поштучно. Вес и состав
+              обсудим в переписке.
             </p>
           </div>
 

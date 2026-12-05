@@ -5,6 +5,8 @@ export interface Category {
   label: string;
 }
 
+export type Pricing = 'perKg' | 'perPiece';
+
 export type ToppingKind =
   | 'strawberry'
   | 'raspberry'
@@ -31,13 +33,16 @@ export interface Product {
   id: string;
   name: string;
   category: Exclude<CategoryId, 'all'>;
+  pricing: Pricing;
+  /** Price per kilogram for cakes, per piece for desserts. */
   price: number;
-  /** Weight in grams, as in the source catalogue. */
-  weight: number;
+  /** Piece weight in grams. */
+  weight?: number;
   description: string;
   /** Local photo path. Missing photos fall back to the illustrated cake. */
   image?: string;
-  minimumOrderCount: number;
+  /** Minimum quantity: kilograms for cakes, pieces for desserts. */
+  minQuantity: number;
   isOrderCountLimited: boolean;
   isOutOfStock: boolean;
   palette: Palette;

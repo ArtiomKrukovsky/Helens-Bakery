@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useReducer, useState, type ReactNode } from 'react';
 import { products } from '../data/products';
+import type { Product } from '../types';
 import { CartContext, type CartLine, type CartValue } from './cartContext';
 
 const STORAGE_KEY = 'helens-cart-v1';
-const MAX_QUANTITY = 20;
+const MAX_PIECES = 20;
+const MAX_KG = 10;
 
-const minimumById = new Map(products.map((product) => [product.id, product.minimumOrderCount]));
+const productById = new Map(products.map((product) => [product.id, product]));
 
 type Quantities = Record<string, number>;
 
@@ -15,31 +17,55 @@ type Action =
   | { type: 'decrement'; id: string }
   | { type: 'remove'; id: string };
 
+function stepOf(product: Product): number {
+  return product.pricing === 'perKg' ? 0.5 : 1;
+}
+
+function maxOf(product: Product): number {
+  return product.pricing === 'perKg' ? MAX_KG : MAX_PIECES;
+}
+
+function roundQuantity(value: number): number {
+  return Math.round(value * 100) / 100;
+}
+
+function clamp(product: Product, value: number): number {
+  return Math.min(Math.max(roundQuantity(value), product.minQuantity), maxOf(product));
+}
+
 function reducer(state: Quantities, action: Action): Quantities {
+  const product = productById.get(action.id);
+
+  if (!product) {
+    return state;
+  }
+
   const current = state[action.id] ?? 0;
-  const minimum = minimumById.get(action.id) ?? 1;
+  const step = stepOf(product);
 
   switch (action.type) {
     case 'add':
     case 'increment': {
-      const next = current === 0 ? minimum : current + 1;
-      return { ...state, [action.id]: Math.min(next, MAX_QUANTITY) };
+      const next = current === 0 ? product.minQuantity : current + step;
+      return { ...state, [action.id]: clamp(product, next) };
     }
 
     case 'decrement': {
-      if (current <= minimum) {
-        const next = { ...state };
-        delete next[action.id];
-        return next;
+      const next = roundQuantity(current - step);
+
+      if (next < product.minQuantity) {
+        const remaining = { ...state };
+        delete remaining[action.id];
+        return remaining;
       }
 
-      return { ...state, [action.id]: current - 1 };
+      return { ...state, [action.id]: next };
     }
 
     case 'remove': {
-      const next = { ...state };
-      delete next[action.id];
-      return next;
+      const remaining = { ...state };
+      delete remaining[action.id];
+      return remaining;
     }
   }
 }
@@ -64,11 +90,8 @@ function loadQuantities(): Quantities {
     for (const product of products) {
       const value = stored[product.id];
 
-      if (typeof value === 'number' && Number.isInteger(value) && value > 0) {
-        quantities[product.id] = Math.min(
-          Math.max(value, product.minimumOrderCount),
-          MAX_QUANTITY,
-        );
+      if (typeof value === 'number' && Number.isFinite(value) && value > 0) {
+        quantities[product.id] = clamp(product, value);
       }
     }
 
@@ -98,7 +121,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
     [quantities],
   );
 
-  const count = useMemo(() => lines.reduce((total, line) => total + line.quantity, 0), [lines]);
+  const count = useMemo(
+    () =>
+      lines.reduce(
+        (total, line) => total + (line.product.pricing === 'perKg' ? 1 : line.quantity),
+        0,
+      ),
+    [lines],
+  );
 
   const subtotal = useMemo(
     () => lines.reduce((total, line) => total + line.product.price * line.quantity, 0),
