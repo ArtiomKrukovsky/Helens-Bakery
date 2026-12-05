@@ -1,35 +1,31 @@
-.grid {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: clamp(32px, 6vw, 80px);
-  align-items: start;
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 46rem;
+  margin-inline: auto;
+  text-align: center;
 }
 
 .title {
-  margin: 10px 0 0;
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  font-size: clamp(2rem, 4vw, 3.2rem);
   line-height: 1.05;
 }
 
+.text {
+  max-width: 44ch;
+  margin: 20px 0 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
 .sign {
-  margin-top: 26px;
+  margin: 24px 0 0;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 1.5rem;
-}
-
-.text {
-  max-width: 56ch;
-  margin: 0 0 18px;
-  color: var(--ink-soft);
-  font-size: 0.97rem;
-}
-
-@media (max-width: 1024px) {
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
+  font-size: 1.3rem;
+  color: var(--ink);
 }
