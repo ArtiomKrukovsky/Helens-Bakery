@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
+import { createPortal } from 'react-dom';
 import { getFilling } from '../../data/fillings';
 import { formatPrice } from '../../lib/format';
 import type { FillingId, Product } from '../../types';
@@ -87,7 +88,7 @@ export function CakeConfigurator({
     }
   }
 
-  return (
+  return createPortal(
     <div className={styles.root}>
       <div className={styles.overlay} onClick={onClose} aria-hidden="true" />
 
@@ -186,6 +187,7 @@ export function CakeConfigurator({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
