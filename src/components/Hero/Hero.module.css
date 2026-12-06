@@ -56,10 +56,10 @@
 .media::after {
   content: '';
   position: absolute;
-  inset: 16px -16px -16px 16px;
+  inset: -16px;
   z-index: 0;
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
+  border-radius: calc(var(--radius) + 10px);
 }
 
 @media (max-width: 1024px) {
