@@ -69,6 +69,7 @@ export const products: Product[] = [
     minQuantity: 1,
     isOrderCountLimited: false,
     isOutOfStock: false,
+    fillingIds: ['cherry', 'strawberry', 'mango-passion', 'raspberry'],
     topping: 'crumb',
     palette: {
       bg: '#F8F0DB',
@@ -135,6 +136,7 @@ export const products: Product[] = [
     minQuantity: 1,
     isOrderCountLimited: false,
     isOutOfStock: false,
+    fillingIds: ['cherry', 'strawberry', 'mango-passion', 'raspberry'],
     topping: 'dollop',
     palette: {
       bg: '#FBF3EC',

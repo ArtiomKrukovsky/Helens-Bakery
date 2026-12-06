@@ -1,26 +1,53 @@
 import { useEffect, useRef, useState } from 'react';
 import { useCart } from '../../context/cartContext';
 import { useToast } from '../../context/toastContext';
+import { getFilling } from '../../data/fillings';
 import { categoryLabel } from '../../data/products';
 import { formatPrice } from '../../lib/format';
-import type { Product } from '../../types';
+import type { FillingId, Product } from '../../types';
 import { CakeCardArt } from '../art/CakeArt';
+import { CakeConfigurator } from '../CakeConfigurator/CakeConfigurator';
 import styles from './ProductCard.module.css';
 
 export function ProductCard({ product }: { product: Product }) {
   const { add } = useCart();
   const notify = useToast();
   const [added, setAdded] = useState(false);
+  const [configuring, setConfiguring] = useState(false);
+  const addButtonRef = useRef<HTMLButtonElement>(null);
   const timer = useRef<number | undefined>(undefined);
+  const hasFillings = Boolean(product.fillingIds?.length);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  function handleAdd() {
-    add(product.id);
-    notify(`«${product.name}» в корзине`);
+  function flashAdded() {
     setAdded(true);
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setAdded(false), 1200);
+  }
+
+  function handleAdd() {
+    if (hasFillings) {
+      setConfiguring(true);
+      return;
+    }
+
+    add(product.id);
+    notify(`«${product.name}» в корзине`);
+    flashAdded();
+  }
+
+  function handleConfigured(fillingId: FillingId) {
+    const filling = getFilling(fillingId);
+
+    add(product.id, fillingId);
+    notify(
+      filling
+        ? `«${product.name}» с начинкой «${filling.label}» в корзине`
+        : `«${product.name}» в корзине`,
+    );
+    flashAdded();
+    setConfiguring(false);
   }
 
   return (
@@ -57,6 +84,7 @@ export function ProductCard({ product }: { product: Product }) {
           </div>
 
           <button
+            ref={addButtonRef}
             type="button"
             className={`${styles.addButton} ${added ? styles.added : ''}`}
             onClick={handleAdd}
@@ -69,6 +97,15 @@ export function ProductCard({ product }: { product: Product }) {
           </button>
         </div>
       </div>
+
+      {configuring && (
+        <CakeConfigurator
+          product={product}
+          onClose={() => setConfiguring(false)}
+          onConfirm={handleConfigured}
+          returnFocusTo={addButtonRef}
+        />
+      )}
     </article>
   );
 }

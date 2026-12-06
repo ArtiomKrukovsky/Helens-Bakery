@@ -7,9 +7,18 @@ export interface Category {
 
 export type Pricing = 'perKg' | 'perPiece';
 
+export type FillingId = 'cherry' | 'strawberry' | 'mango-passion' | 'raspberry';
+
+export interface Filling {
+  id: FillingId;
+  label: string;
+}
+
 export type ToppingKind =
   | 'strawberry'
   | 'raspberry'
+  | 'cherry'
+  | 'mango'
   | 'lemon'
   | 'chocolate'
   | 'pecan'
@@ -45,6 +54,8 @@ export interface Product {
   minQuantity: number;
   isOrderCountLimited: boolean;
   isOutOfStock: boolean;
+  /** Fillings offered for this product. Absent or empty means no choice. */
+  fillingIds?: FillingId[];
   palette: Palette;
   topping: ToppingKind;
 }

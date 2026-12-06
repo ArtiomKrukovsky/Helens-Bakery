@@ -107,6 +107,12 @@
   line-height: 1.2;
 }
 
+.filling {
+  margin: 0 0 4px;
+  color: var(--berry);
+  font-size: 0.78rem;
+}
+
 .each {
   margin: 0;
   color: var(--ink-soft);

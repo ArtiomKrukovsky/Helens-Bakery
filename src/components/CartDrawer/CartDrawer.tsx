@@ -75,7 +75,9 @@ export function CartDrawer() {
     const order = [
       ...lines.map(
         (line) =>
-          `${line.product.name} — ${formatQuantity(line.quantity, line.product.pricing)}`,
+          `${line.product.name}${
+            line.filling ? `, начинка: ${line.filling.label}` : ''
+          } — ${formatQuantity(line.quantity, line.product.pricing)}`,
       ),
       `Итого: ${formatPrice(subtotal)}`,
     ].join('\n');
@@ -155,57 +157,66 @@ export function CartDrawer() {
               </button>
             </div>
           ) : (
-            lines.map((line) => (
-              <div key={line.product.id} className={styles.line}>
-                <div className={styles.thumb}>
-                  {line.product.image ? (
-                    <img src={line.product.image} alt="" loading="lazy" />
-                  ) : (
-                    <CakeCardArt palette={line.product.palette} topping={line.product.topping} />
-                  )}
-                </div>
+            lines.map((line) => {
+              const lineLabel = line.filling
+                ? `${line.product.name} с начинкой «${line.filling.label}»`
+                : line.product.name;
 
-                <div>
-                  <p className={styles.name}>{line.product.name}</p>
-                  <p className={styles.each}>
-                    {line.product.pricing === 'perKg'
-                      ? `${formatPrice(line.product.price)} за кг`
-                      : `${formatPrice(line.product.price)} за шт.`}
-                  </p>
-                  <div className={styles.qty}>
+              return (
+                <div key={line.key} className={styles.line}>
+                  <div className={styles.thumb}>
+                    {line.product.image ? (
+                      <img src={line.product.image} alt="" loading="lazy" />
+                    ) : (
+                      <CakeCardArt palette={line.product.palette} topping={line.product.topping} />
+                    )}
+                  </div>
+
+                  <div>
+                    <p className={styles.name}>{line.product.name}</p>
+                    {line.filling && (
+                      <p className={styles.filling}>Начинка: {line.filling.label}</p>
+                    )}
+                    <p className={styles.each}>
+                      {line.product.pricing === 'perKg'
+                        ? `${formatPrice(line.product.price)} за кг`
+                        : `${formatPrice(line.product.price)} за шт.`}
+                    </p>
+                    <div className={styles.qty}>
+                      <button
+                        type="button"
+                        onClick={() => decrement(line.key)}
+                        disabled={line.quantity <= line.product.minQuantity}
+                        aria-label={`Уменьшить количество «${lineLabel}»`}
+                      >
+                        −
+                      </button>
+                      <span>{formatQuantity(line.quantity, line.product.pricing)}</span>
+                      <button
+                        type="button"
+                        onClick={() => increment(line.key)}
+                        aria-label={`Увеличить количество «${lineLabel}»`}
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className={styles.right}>
+                    <span className={styles.lineTotal}>
+                      {formatPrice(line.product.price * line.quantity)}
+                    </span>
                     <button
                       type="button"
-                      onClick={() => decrement(line.product.id)}
-                      disabled={line.quantity <= line.product.minQuantity}
-                      aria-label={`Уменьшить количество «${line.product.name}»`}
+                      className={styles.remove}
+                      onClick={() => remove(line.key)}
                     >
-                      −
-                    </button>
-                    <span>{formatQuantity(line.quantity, line.product.pricing)}</span>
-                    <button
-                      type="button"
-                      onClick={() => increment(line.product.id)}
-                      aria-label={`Увеличить количество «${line.product.name}»`}
-                    >
-                      +
+                      Удалить
                     </button>
                   </div>
                 </div>
-
-                <div className={styles.right}>
-                  <span className={styles.lineTotal}>
-                    {formatPrice(line.product.price * line.quantity)}
-                  </span>
-                  <button
-                    type="button"
-                    className={styles.remove}
-                    onClick={() => remove(line.product.id)}
-                  >
-                    Удалить
-                  </button>
-                </div>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
 

@@ -1,8 +1,11 @@
 import { createContext, useContext } from 'react';
-import type { Product } from '../types';
+import type { Filling, FillingId, Product } from '../types';
 
 export interface CartLine {
+  /** `productId` or `productId::fillingId` for cakes with a chosen filling. */
+  key: string;
   product: Product;
+  filling?: Filling;
   quantity: number;
 }
 
@@ -11,10 +14,10 @@ export interface CartValue {
   count: number;
   subtotal: number;
   isOpen: boolean;
-  add: (productId: string) => void;
-  increment: (productId: string) => void;
-  decrement: (productId: string) => void;
-  remove: (productId: string) => void;
+  add: (productId: string, fillingId?: FillingId) => void;
+  increment: (lineKey: string) => void;
+  decrement: (lineKey: string) => void;
+  remove: (lineKey: string) => void;
   open: () => void;
   close: () => void;
 }

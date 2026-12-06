@@ -1,7 +1,14 @@
 import { useId } from 'react';
-import type { Palette, ToppingKind } from '../../types';
+import type { FillingId, Palette, ToppingKind } from '../../types';
 
 type Spot = [dx: number, dy: number, kind?: ToppingKind];
+
+const FILLING_ART: Record<FillingId, { topping: ToppingKind; accent: string }> = {
+  cherry: { topping: 'cherry', accent: '#7C1F2C' },
+  strawberry: { topping: 'strawberry', accent: '#C0394A' },
+  'mango-passion': { topping: 'mango', accent: '#DE8A2C' },
+  raspberry: { topping: 'raspberry', accent: '#A8304F' },
+};
 
 const CARD_SPOTS: Spot[] = [
   [-0.34, -0.04],
@@ -68,6 +75,29 @@ function Topping({ kind, x, y, palette, index }: ToppingProps) {
           <circle cx={x - 5} cy={y + 3} r={4} />
           <circle cx={x + 5} cy={y + 3} r={4} />
           <circle cx={x} cy={y + 5} r={3.6} />
+        </g>
+      );
+
+    case 'cherry':
+      return (
+        <g>
+          <circle cx={x} cy={y} r={7.5} fill={palette.accent} />
+          <circle cx={x - 2.4} cy={y - 2} r={1.8} fill="#fff" opacity={0.35} />
+          <path
+            d={`M${x},${y - 7} q2,-8 8,-10`}
+            fill="none"
+            stroke={palette.leaf}
+            strokeWidth={2}
+            strokeLinecap="round"
+          />
+        </g>
+      );
+
+    case 'mango':
+      return (
+        <g transform={`rotate(${index % 2 ? 20 : -20} ${x} ${y})`}>
+          <ellipse cx={x} cy={y} rx={9} ry={6} fill={palette.accent} />
+          <ellipse cx={x - 1} cy={y - 1} rx={5.4} ry={3.1} fill="#FBD9A0" opacity={0.75} />
         </g>
       );
 
@@ -265,8 +295,19 @@ function Tier({ cx, topY, width, height, palette, topping, spots }: TierProps) {
   );
 }
 
-export function CakeCardArt({ palette, topping }: { palette: Palette; topping: ToppingKind }) {
+export function CakeCardArt({
+  palette,
+  topping,
+  fillingId,
+}: {
+  palette: Palette;
+  topping: ToppingKind;
+  fillingId?: FillingId;
+}) {
   const gradientId = `cake-${useId().replace(/:/g, '')}`;
+  const art = fillingId ? FILLING_ART[fillingId] : null;
+  const effectivePalette = art ? { ...palette, accent: art.accent } : palette;
+  const effectiveTopping = art?.topping ?? topping;
 
   return (
     <svg
@@ -294,12 +335,12 @@ export function CakeCardArt({ palette, topping }: { palette: Palette; topping: T
         topY={250}
         width={246}
         height={196}
-        palette={palette}
-        topping={topping}
+        palette={effectivePalette}
+        topping={effectiveTopping}
         spots={CARD_SPOTS}
       />
 
-      <g opacity="0.5" fill={palette.accent}>
+      <g opacity="0.5" fill={effectivePalette.accent}>
         <circle cx="150" cy="497" r="2.5" />
         <circle cx="452" cy="503" r="2" />
         <circle cx="430" cy="492" r="1.6" />
