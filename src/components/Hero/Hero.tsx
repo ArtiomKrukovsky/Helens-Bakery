@@ -30,32 +30,8 @@ export function Hero() {
             width={665}
             height={665}
           />
-          <div className={styles.badge}>
-            <CakeIcon />
-            <div>
-              <strong>Я Алёна, ваш кондитер</strong>
-              <span>Пеку на заказ</span>
-            </div>
-          </div>
         </div>
       </div>
     </section>
-  );
-}
-
-function CakeIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M12 3v3M5 21h14M6 21v-6a6 6 0 0 1 12 0v6" />
-      <path d="M6 15h12M9.5 9.5c0-1.5 2.5-3 2.5-3s2.5 1.5 2.5 3" />
-    </svg>
   );
 }
