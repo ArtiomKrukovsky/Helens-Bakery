@@ -16,12 +16,14 @@
 
 .logoLink {
   display: inline-flex;
+  grid-column: 1;
   justify-self: start;
   flex-shrink: 0;
 }
 
 .nav {
   display: flex;
+  grid-column: 2;
   justify-self: center;
   align-items: center;
   gap: 34px;
@@ -58,6 +60,7 @@
 
 .actions {
   display: flex;
+  grid-column: 3;
   justify-self: end;
   align-items: center;
   gap: 10px;
