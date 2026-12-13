@@ -1,3 +1,4 @@
+import { MapPinIcon, PackageIcon, ScooterIcon, StoreIcon, TruckIcon } from './DeliveryIcons';
 import styles from './Delivery.module.css';
 
 export function Delivery() {
@@ -16,39 +17,60 @@ export function Delivery() {
 
         <div className={styles.grid}>
           <article className={styles.card}>
-            <span className={`${styles.icon} ${styles.iconPickup}`} aria-hidden="true" />
-            <p className={styles.kicker}>Вариант 01</p>
-            <h3 className={styles.title}>Самовывоз</h3>
-            <p className={styles.text}>
-              Забираете заказ сами. Адрес и удобное время напишу в переписке.
-            </p>
-            <p className={styles.note}>Без стоимости доставки</p>
+            <div className={styles.head}>
+              <span className={styles.iconCircle}>
+                <StoreIcon />
+              </span>
+              <div>
+                <p className={styles.kicker}>Вариант 01</p>
+                <h3 className={styles.title}>Самовывоз</h3>
+              </div>
+            </div>
+
+            <p className={styles.text}>Забираете заказ сами. Время согласуем заранее.</p>
+
+            <ul className={styles.rows}>
+              <li className={styles.row}>
+                <span className={styles.rowIcon}>
+                  <MapPinIcon />
+                </span>
+                <span>
+                  <strong>Гродно, р-н Фолюш</strong>
+                  <small>точный адрес — при оформлении</small>
+                </span>
+              </li>
+            </ul>
           </article>
 
           <article className={styles.card}>
-            <span className={`${styles.icon} ${styles.iconCourier}`} aria-hidden="true" />
-            <p className={styles.kicker}>Вариант 02</p>
-            <h3 className={styles.title}>Доставка</h3>
+            <div className={styles.head}>
+              <span className={styles.iconCircle}>
+                <TruckIcon />
+              </span>
+              <div>
+                <p className={styles.kicker}>Вариант 02</p>
+                <h3 className={styles.title}>Доставка</h3>
+              </div>
+            </div>
+
             <p className={styles.text}>
               Доставка по городу: курьером или лично. Стоимость и время зависят от адреса.
             </p>
 
-            <ul className={styles.methods}>
-              <li className={styles.method}>
-                <span
-                  className={`${styles.methodIcon} ${styles.iconTaxi}`}
-                  aria-hidden="true"
-                />
+            <ul className={styles.rows}>
+              <li className={styles.row}>
+                <span className={styles.rowIcon}>
+                  <PackageIcon />
+                </span>
                 <span>
                   <strong>Яндекс Доставка</strong>
-                  <small>курьер по адресу</small>
+                  <small>заказываете сами, везёт курьер</small>
                 </span>
               </li>
-              <li className={styles.method}>
-                <span
-                  className={`${styles.methodIcon} ${styles.iconScooter}`}
-                  aria-hidden="true"
-                />
+              <li className={styles.row}>
+                <span className={styles.rowIcon}>
+                  <ScooterIcon />
+                </span>
                 <span>
                   <strong>Персональная доставка</strong>
                   <small>по договорённости</small>
