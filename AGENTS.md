@@ -18,15 +18,26 @@ npm run lint
 - Do not invent products, prices or descriptions; use the catalogue in `src/data/products.ts`.
 - No `backdrop-filter` or scroll-driven header effects; solid backgrounds and a stable scrollbar.
 - Discuss new functionality before implementing it.
+- Follow `rules/`; when a rule exists for the work, it is part of the task.
 
 ## Specs
 
-- Work through OpenSpec: propose a change before implementing new functionality, review the
-  proposal, specs and tasks, then apply and archive.
+- Every new feature or change to storefront behaviour goes through OpenSpec, without
+  exception: propose a change first, have the user review the proposal, specs and tasks,
+  and only then implement. No code changes while the change is being drafted or reviewed.
+- Do not skip the spec for "small" features; if it changes what the user sees or how an
+  order is built, it needs a change in `openspec/changes/`.
 - Artifacts live in `openspec/`; project context is in `openspec/config.yaml`.
 - Skills live in `.agents/skills/`: `/openspec-propose`, `/openspec-apply-change`,
   `/openspec-archive-change`.
 - Keep artifacts in Russian; structural headings and SHALL/MUST stay in English.
+
+## Rules
+
+- Working rules live in `rules/` — one file per rule, indexed in `rules/README.md`. Read the
+  matching rule before starting work and add a new file when a practice settles.
+- Bug fixes follow `rules/bugfix.md`: write a test for the correct behaviour, watch it fail,
+  fix the bug, then watch the same test pass.
 
 ## Code quality
 

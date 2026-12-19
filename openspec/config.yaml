@@ -15,7 +15,8 @@ context: |
   - Не добавлять backdrop-filter и эффекты шапки от скролла; фон сплошной, scrollbar-gutter: stable.
   - Проверка после изменений: npm run build, npm run lint, страница в браузере без ошибок консоли.
   - Пуш только после явного разрешения пользователя.
-  - Источник правил: AGENTS.md.
+  - История и процесс: новое поведение — только через OpenSpec; багфикс — сначала падающий тест, потом фикс.
+  - Источник правил: AGENTS.md и rules/.
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.
