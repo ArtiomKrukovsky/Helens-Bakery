@@ -1,13 +1,21 @@
 import { useCallback, useEffect, useMemo, useReducer, useState, type ReactNode } from 'react';
-import { getFilling, isFillingId } from '../data/fillings';
+import { getOption } from '../data/options';
 import { products } from '../data/products';
-import type { Filling, FillingId, Product } from '../types';
-import { CartContext, type CartLine, type CartValue } from './cartContext';
+import type { OptionGroup, Product, ProductOption } from '../types';
+import {
+  CartContext,
+  type CartLine,
+  type CartValue,
+  type OptionSelection,
+  type SelectedOption,
+} from './cartContext';
 
-const STORAGE_KEY = 'helens-cart-v1';
+const STORAGE_KEY = 'helens-cart-v2';
 const MAX_PIECES = 20;
 const MAX_KG = 10;
-const FILLING_SEPARATOR = '::';
+const KEY_SEPARATOR = '::';
+const OPTIONS_SEPARATOR = '|';
+const OPTION_SEPARATOR = '=';
 
 const productById = new Map(products.map((product) => [product.id, product]));
 
@@ -19,38 +27,121 @@ type Action =
   | { type: 'decrement'; key: string }
   | { type: 'remove'; key: string };
 
-interface LineMeta {
-  product: Product;
-  filling?: Filling;
+interface ResolvedOption {
+  group: OptionGroup;
+  option: ProductOption;
 }
 
-function lineKeysOf(product: Product): string[] {
-  if (!product.fillingIds?.length) {
-    return [product.id];
+interface LineMeta {
+  product: Product;
+  options: SelectedOption[];
+}
+
+function resolveOptions(
+  product: Product,
+  selection?: OptionSelection,
+): ResolvedOption[] | undefined {
+  const resolved: ResolvedOption[] = [];
+
+  for (const group of product.optionGroups ?? []) {
+    const chosenId = selection?.[group.id] || group.defaultOptionId;
+
+    if (!chosenId) {
+      if (group.optional) {
+        continue;
+      }
+
+      return undefined;
+    }
+
+    if (!group.optionIds.includes(chosenId)) {
+      return undefined;
+    }
+
+    const option = getOption(chosenId);
+
+    if (!option) {
+      return undefined;
+    }
+
+    resolved.push({ group, option });
   }
 
-  return product.fillingIds.map(
-    (fillingId) => `${product.id}${FILLING_SEPARATOR}${fillingId}`,
-  );
+  return resolved;
+}
+
+function buildLineKey(product: Product, selection?: OptionSelection): string | undefined {
+  const resolved = resolveOptions(product, selection);
+
+  if (!resolved) {
+    return undefined;
+  }
+
+  if (resolved.length === 0) {
+    return product.id;
+  }
+
+  const parts = resolved.map(({ group, option }) => `${group.id}${OPTION_SEPARATOR}${option.id}`);
+
+  return `${product.id}${KEY_SEPARATOR}${parts.join(OPTIONS_SEPARATOR)}`;
 }
 
 function parseLineKey(key: string): LineMeta | undefined {
-  const [productId, fillingId] = key.split(FILLING_SEPARATOR);
+  const separatorIndex = key.indexOf(KEY_SEPARATOR);
+  const productId = separatorIndex === -1 ? key : key.slice(0, separatorIndex);
   const product = productById.get(productId);
 
   if (!product) {
     return undefined;
   }
 
-  if (!product.fillingIds?.length) {
-    return { product };
+  const selection: OptionSelection = {};
+
+  if (separatorIndex !== -1) {
+    const suffix = key.slice(separatorIndex + KEY_SEPARATOR.length);
+
+    if (!suffix) {
+      return undefined;
+    }
+
+    for (const part of suffix.split(OPTIONS_SEPARATOR)) {
+      const [groupId, optionId, ...rest] = part.split(OPTION_SEPARATOR);
+
+      if (!groupId || !optionId || rest.length > 0 || selection[groupId]) {
+        return undefined;
+      }
+
+      const group = product.optionGroups?.find((item) => item.id === groupId);
+
+      if (!group || !group.optionIds.includes(optionId)) {
+        return undefined;
+      }
+
+      selection[groupId] = optionId;
+    }
   }
 
-  if (!fillingId || !isFillingId(fillingId) || !product.fillingIds.includes(fillingId)) {
+  const resolved = resolveOptions(product, selection);
+
+  if (!resolved) {
     return undefined;
   }
 
-  return { product, filling: getFilling(fillingId) };
+  // Only the canonical key is accepted: required defaults are written to the key,
+  // optional groups left empty are omitted, and unknown groups never pass.
+  if (buildLineKey(product, selection) !== key) {
+    return undefined;
+  }
+
+  return {
+    product,
+    options: resolved.map(({ group, option }) => ({
+      groupId: group.id,
+      groupLabel: group.label,
+      optionId: option.id,
+      optionLabel: option.label,
+    })),
+  };
 }
 
 function stepOf(product: Product): number {
@@ -156,27 +247,23 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const lines = useMemo<CartLine[]>(() => {
     const result: CartLine[] = [];
 
-    for (const product of products) {
-      for (const key of lineKeysOf(product)) {
-        const quantity = quantities[key] ?? 0;
-
-        if (quantity <= 0) {
-          continue;
-        }
-
-        const meta = parseLineKey(key);
-
-        if (!meta) {
-          continue;
-        }
-
-        result.push({
-          key,
-          product: meta.product,
-          filling: meta.filling,
-          quantity,
-        });
+    for (const [key, quantity] of Object.entries(quantities)) {
+      if (quantity <= 0) {
+        continue;
       }
+
+      const meta = parseLineKey(key);
+
+      if (!meta) {
+        continue;
+      }
+
+      result.push({
+        key,
+        product: meta.product,
+        options: meta.options,
+        quantity,
+      });
     }
 
     return result;
@@ -196,18 +283,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
     [lines],
   );
 
-  const add = useCallback((productId: string, fillingId?: FillingId) => {
+  const add = useCallback((productId: string, selection?: OptionSelection) => {
     const product = productById.get(productId);
 
     if (!product) {
       return;
     }
 
-    const key = product.fillingIds?.length
-      ? `${productId}${FILLING_SEPARATOR}${fillingId ?? ''}`
-      : productId;
+    const key = buildLineKey(product, selection);
 
-    dispatch({ type: 'add', key });
+    if (key) {
+      dispatch({ type: 'add', key });
+    }
   }, []);
 
   const increment = useCallback((key: string) => dispatch({ type: 'increment', key }), []);

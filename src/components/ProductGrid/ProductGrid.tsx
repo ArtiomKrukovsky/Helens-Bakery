@@ -25,9 +25,7 @@ export function ProductGrid({ activeCategory, onCategoryChange }: ProductGridPro
           <div>
             <p className="eyebrow">Витрина</p>
             <h2 className="sectionTitle">Моё меню</h2>
-            <p className="sectionLead">
-              Торты — за килограмм, пирожные и тарталетки — поштучно.
-            </p>
+            <p className="sectionLead">Торты — за килограмм, остальное — поштучно.</p>
           </div>
 
           <div className={styles.filters} role="group" aria-label="Фильтр десертов по категории">

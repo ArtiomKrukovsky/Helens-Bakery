@@ -1,4 +1,11 @@
-export type CategoryId = 'all' | 'cakes' | 'desserts' | 'tartelettes';
+export type CategoryId =
+  | 'all'
+  | 'cakes'
+  | 'desserts'
+  | 'trifles'
+  | 'cupcakes'
+  | 'bonbonnieres'
+  | 'pops';
 
 export interface Category {
   id: CategoryId;
@@ -7,16 +14,27 @@ export interface Category {
 
 export type Pricing = 'perKg' | 'perPiece';
 
-export type FillingId = 'cherry' | 'strawberry' | 'mango-passion' | 'raspberry';
-
-export interface Filling {
-  id: FillingId;
+export interface ProductOption {
+  id: string;
   label: string;
+}
+
+export interface OptionGroup {
+  id: string;
+  label: string;
+  optionIds: string[];
+  /** «По желанию»: the group may be left empty and offers «Без начинки». */
+  optional?: boolean;
+  /** Preselected option, counted even when the group stays collapsed. */
+  defaultOptionId?: string;
+  /** Rendered collapsed under «Дополнительно». */
+  advanced?: boolean;
 }
 
 export type ToppingKind =
   | 'strawberry'
   | 'raspberry'
+  | 'blueberry'
   | 'cherry'
   | 'mango'
   | 'lemon'
@@ -43,19 +61,19 @@ export interface Product {
   name: string;
   category: Exclude<CategoryId, 'all'>;
   pricing: Pricing;
-  /** Price per kilogram for cakes, per piece for desserts. */
+  /** Price per kilogram for weight items, per piece for piece items. */
   price: number;
-  /** Piece weight in grams. */
-  weight?: number;
+  /** Weight of one piece for piece items and weight items with a known piece weight. */
+  weightLabel?: string;
   description: string;
   /** Local photo path. Missing photos fall back to the illustrated cake. */
   image?: string;
-  /** Minimum quantity: kilograms for cakes, pieces for desserts. */
+  /** Minimum quantity: kilograms for weight items, pieces for piece items. */
   minQuantity: number;
-  isOrderCountLimited: boolean;
-  isOutOfStock: boolean;
-  /** Fillings offered for this product. Absent or empty means no choice. */
-  fillingIds?: FillingId[];
+  /** Price-list order condition shown under the description. */
+  note?: string;
+  /** Option groups offered for this product. Absent or empty means no choice. */
+  optionGroups?: OptionGroup[];
   palette: Palette;
   topping: ToppingKind;
 }

@@ -1,11 +1,21 @@
 import { createContext, useContext } from 'react';
-import type { Filling, FillingId, Product } from '../types';
+import type { Product } from '../types';
+
+/** Group id → chosen option id. */
+export type OptionSelection = Record<string, string>;
+
+export interface SelectedOption {
+  groupId: string;
+  groupLabel: string;
+  optionId: string;
+  optionLabel: string;
+}
 
 export interface CartLine {
-  /** `productId` or `productId::fillingId` for cakes with a chosen filling. */
+  /** `productId` or `productId::groupId=optionId|groupId=optionId`. */
   key: string;
   product: Product;
-  filling?: Filling;
+  options: SelectedOption[];
   quantity: number;
 }
 
@@ -14,7 +24,7 @@ export interface CartValue {
   count: number;
   subtotal: number;
   isOpen: boolean;
-  add: (productId: string, fillingId?: FillingId) => void;
+  add: (productId: string, selection?: OptionSelection) => void;
   increment: (lineKey: string) => void;
   decrement: (lineKey: string) => void;
   remove: (lineKey: string) => void;

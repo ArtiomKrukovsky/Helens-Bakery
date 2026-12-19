@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { useCart } from '../../context/cartContext';
+import { useCart, type OptionSelection } from '../../context/cartContext';
 import { useToast } from '../../context/toastContext';
-import { getFilling } from '../../data/fillings';
 import { categoryLabel } from '../../data/products';
-import { formatPrice } from '../../lib/format';
-import type { FillingId, Product } from '../../types';
+import { formatPrice, formatWeightCaption } from '../../lib/format';
+import type { Product } from '../../types';
 import { CakeCardArt } from '../art/CakeArt';
 import { CakeConfigurator } from '../CakeConfigurator/CakeConfigurator';
 import styles from './ProductCard.module.css';
@@ -16,7 +15,7 @@ export function ProductCard({ product }: { product: Product }) {
   const [configuring, setConfiguring] = useState(false);
   const addButtonRef = useRef<HTMLButtonElement>(null);
   const timer = useRef<number | undefined>(undefined);
-  const hasFillings = Boolean(product.fillingIds?.length);
+  const hasOptions = Boolean(product.optionGroups?.length);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -27,7 +26,7 @@ export function ProductCard({ product }: { product: Product }) {
   }
 
   function handleAdd() {
-    if (hasFillings) {
+    if (hasOptions) {
       setConfiguring(true);
       return;
     }
@@ -37,15 +36,9 @@ export function ProductCard({ product }: { product: Product }) {
     flashAdded();
   }
 
-  function handleConfigured(fillingId: FillingId) {
-    const filling = getFilling(fillingId);
-
-    add(product.id, fillingId);
-    notify(
-      filling
-        ? `«${product.name}» с начинкой «${filling.label}» в корзине`
-        : `«${product.name}» в корзине`,
-    );
+  function handleConfigured(selection: OptionSelection) {
+    add(product.id, selection);
+    notify(`«${product.name}» в корзине`);
     flashAdded();
     setConfiguring(false);
   }
@@ -53,7 +46,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className={styles.card}>
       <div className={styles.media}>
-        {product.pricing === 'perPiece' && product.isOrderCountLimited && (
+        {product.pricing === 'perPiece' && product.minQuantity > 1 && (
           <span className={styles.badge}>от {product.minQuantity} шт.</span>
         )}
 
@@ -68,19 +61,14 @@ export function ProductCard({ product }: { product: Product }) {
         <p className={styles.category}>{categoryLabel(product.category)}</p>
         <h3 className={styles.name}>{product.name}</h3>
         <p className={styles.description}>{product.description}</p>
+        {product.note && <p className={styles.note}>{product.note}</p>}
 
         <div className={styles.footer}>
           <div className={styles.price}>
             {product.pricing === 'perKg'
               ? `${formatPrice(product.price)}/кг`
               : formatPrice(product.price)}
-            <small>
-              {product.pricing === 'perKg'
-                ? 'вес от 1 кг'
-                : product.weight
-                  ? `${product.weight} г за шт.`
-                  : 'за шт.'}
-            </small>
+            <small>{formatWeightCaption(product)}</small>
           </div>
 
           <button

@@ -10,12 +10,16 @@
 Adding a product SHALL set its quantity to the product's minimum quantity.
 
 #### Scenario: Добавление торта
-- **WHEN** пользователь добавляет торт с минимумом 1 кг
-- **THEN** в корзине появляется 1 кг
+- **WHEN** пользователь добавляет торт с минимумом 1,5 кг
+- **THEN** в корзине появляется 1,5 кг
 
 #### Scenario: Добавление пирожного
-- **WHEN** пользователь добавляет пирожное с минимумом 4 шт.
-- **THEN** в корзине появляется 4 шт.
+- **WHEN** пользователь добавляет капкейк с минимумом 6 шт.
+- **THEN** в корзине появляется 6 шт.
+
+#### Scenario: Добавление муссового или бомбоньерки
+- **WHEN** пользователь добавляет «Муссовые пирожные» или «Бомбоньерку»
+- **THEN** в корзине появляется 5 шт.
 
 ### Requirement: Шаг количества зависит от способа продажи
 Quantities SHALL change by 0.5 kg for per-kilogram items and by 1 piece for per-piece items.
@@ -39,6 +43,11 @@ Quantity SHALL stay between the product's minimum and 10 kg for cakes or 20 piec
 - **WHEN** количество равно максимуму
 - **THEN** дальнейшее увеличение не меняет количество
 
+#### Scenario: Торт весом 2 кг
+- **WHEN** минимум позиции — 2 кг
+- **THEN** уменьшить количество ниже 2 кг нельзя
+- **AND** увеличивать можно шагом 0,5 кг до 10 кг
+
 ### Requirement: Удаление позиции
 The cart SHALL let the user remove a line completely.
 
@@ -54,26 +63,31 @@ The cart total SHALL equal the sum of price multiplied by quantity for every lin
 - **THEN** итог равен 56,25 Br
 
 ### Requirement: Счётчик в шапке
-The header counter SHALL add the piece quantity of every line and one per kilogram line, including separate lines of the same cake with different fillings.
+The header counter SHALL add the piece quantity of every line and one per kilogram line, including separate lines of the same cake with different option sets.
 
 #### Scenario: Смешанная корзина
-- **WHEN** в корзине торт на вес и 4 пирожных
-- **THEN** счётчик в шапке показывает 5
+- **WHEN** в корзине торт на вес и 6 капкейков
+- **THEN** счётчик в шапке показывает 7
 
 #### Scenario: Два вкуса одного торта
-- **WHEN** в корзине два Медовика на вес с разными начинками
+- **WHEN** в корзине «Открытый медовик» с ягодной прослойкой и «Открытый медовик» с карамельной
 - **THEN** счётчик в шапке показывает 2
 
 ### Requirement: Сохранение корзины между визитами
-The cart SHALL persist between visits, including the chosen filling, and SHALL restore only valid lines.
+The cart SHALL persist between visits, including the chosen options, and SHALL restore only valid lines.
 
 #### Scenario: Перезагрузка страницы
 - **WHEN** пользователь перезагружает страницу
-- **THEN** состав корзины и начинки сохраняются
+- **THEN** состав корзины и выбранные опции сохраняются
 
 #### Scenario: Некорректное сохранённое значение
-- **WHEN** сохранённое количество выходит за допустимые границы или начинка больше не существует
+- **WHEN** сохранённое количество выходит за допустимые границы или опция больше не существует
 - **THEN** строка приводится к допустимому значению или отбрасывается
+
+#### Scenario: Корзина прошлой версии
+- **WHEN** в браузере осталось сохранение от прежнего каталога
+- **THEN** оно не восстанавливается
+- **AND** корзина открывается пустой
 
 ### Requirement: Пустая корзина
 An empty cart SHALL explain the state and offer a way back to the catalogue.
@@ -95,17 +109,25 @@ The cart drawer SHALL trap focus, close on Escape and return focus to the contro
 - **WHEN** пользователь перемещает фокус клавишей Tab
 - **THEN** фокус остаётся внутри корзины
 
-### Requirement: Строка корзины хранит начинку
-A cart line for a cake with fillings SHALL show the chosen filling.
+### Requirement: Строка корзины хранит выбранные опции
+A cart line SHALL show every chosen option with its group label.
 
-#### Scenario: Начинка в корзине
-- **WHEN** в корзине лежит Медовик с начинкой «Вишня»
-- **THEN** в строке указано «Начинка: Вишня»
+#### Scenario: Опции в корзине
+- **WHEN** в корзине «Открытый медовик» с прослойкой «Ягодная» и формой «Сердце»
+- **THEN** в строке указаны «Прослойка: Ягодная» и «Форма торта: Сердце»
 
-### Requirement: Разные начинки одного торта — разные строки
-The cart SHALL keep a separate line for each filling of the same cake.
+#### Scenario: Копирование заказа
+- **WHEN** пользователь копирует заказ
+- **THEN** в тексте у позиции перечислены те же опции
 
-#### Scenario: Два вкуса одного торта
-- **WHEN** пользователь добавил Медовик с вишней и Медовик с малиной
+#### Scenario: Форма по умолчанию
+- **WHEN** в корзину добавлен «Открытый медовик» с прослойкой «Ягодная» без раскрытия «Дополнительно»
+- **THEN** в строке указаны «Прослойка: Ягодная» и «Форма торта: Круг»
+
+### Requirement: Разные наборы опций — разные строки
+The cart SHALL keep a separate line for each option set of the same item.
+
+#### Scenario: Две начинки одного капкейка
+- **WHEN** пользователь добавил капкейк с карамелью и капкейк с апельсиновой начинкой
 - **THEN** в корзине две отдельные строки
 - **AND** количество и сумма считаются по каждой строке отдельно

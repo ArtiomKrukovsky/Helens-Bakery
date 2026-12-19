@@ -1,13 +1,19 @@
 import { useId } from 'react';
-import type { FillingId, Palette, ToppingKind } from '../../types';
+import type { Palette, ToppingKind } from '../../types';
 
 type Spot = [dx: number, dy: number, kind?: ToppingKind];
 
-const FILLING_ART: Record<FillingId, { topping: ToppingKind; accent: string }> = {
+const OPTION_ART: Record<string, { topping: ToppingKind; accent: string }> = {
   cherry: { topping: 'cherry', accent: '#7C1F2C' },
   strawberry: { topping: 'strawberry', accent: '#C0394A' },
   'mango-passion': { topping: 'mango', accent: '#DE8A2C' },
   raspberry: { topping: 'raspberry', accent: '#A8304F' },
+  'roll-cherry': { topping: 'cherry', accent: '#7C1F2C' },
+  'roll-strawberry': { topping: 'strawberry', accent: '#C0394A' },
+  'roll-raspberry': { topping: 'raspberry', accent: '#A8304F' },
+  'lemon-curd': { topping: 'lemon', accent: '#D9A62E' },
+  berry: { topping: 'raspberry', accent: '#8E3B4E' },
+  blueberry: { topping: 'blueberry', accent: '#4C5670' },
 };
 
 const CARD_SPOTS: Spot[] = [
@@ -65,6 +71,17 @@ function Topping({ kind, x, y, palette, index }: ToppingProps) {
           <circle cx={x} cy={y} r={8} fill={palette.accent} />
           <path d={`M${x - 6},${y - 5} l6,-5 l6,5 z`} fill={palette.leaf} />
           <circle cx={x - 2.5} cy={y - 1} r={1.6} fill="#fff" opacity={0.35} />
+        </g>
+      );
+
+    case 'blueberry':
+      return (
+        <g fill={palette.accent}>
+          <circle cx={x - 5} cy={y + 2} r={5.2} />
+          <circle cx={x + 5} cy={y + 2} r={5.2} />
+          <circle cx={x} cy={y - 4} r={5.4} />
+          <circle cx={x - 6.4} cy={y} r={1.3} fill="#fff" opacity={0.3} />
+          <circle cx={x + 3.6} cy={y - 6} r={1.3} fill="#fff" opacity={0.3} />
         </g>
       );
 
@@ -298,14 +315,15 @@ function Tier({ cx, topY, width, height, palette, topping, spots }: TierProps) {
 export function CakeCardArt({
   palette,
   topping,
-  fillingId,
+  selectedOptionIds = [],
 }: {
   palette: Palette;
   topping: ToppingKind;
-  fillingId?: FillingId;
+  selectedOptionIds?: string[];
 }) {
   const gradientId = `cake-${useId().replace(/:/g, '')}`;
-  const art = fillingId ? FILLING_ART[fillingId] : null;
+  const art =
+    selectedOptionIds.map((optionId) => OPTION_ART[optionId]).find(Boolean) ?? null;
   const effectivePalette = art ? { ...palette, accent: art.accent } : palette;
   const effectiveTopping = art?.topping ?? topping;
 

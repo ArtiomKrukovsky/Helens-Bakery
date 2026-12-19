@@ -107,10 +107,13 @@
   line-height: 1.2;
 }
 
-.filling {
+.optionsList {
   margin: 0 0 4px;
+  padding: 0;
   color: var(--berry);
   font-size: 0.78rem;
+  line-height: 1.35;
+  list-style: none;
 }
 
 .each {

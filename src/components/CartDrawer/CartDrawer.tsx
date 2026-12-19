@@ -73,12 +73,15 @@ export function CartDrawer() {
 
   async function handleCopyOrder() {
     const order = [
-      ...lines.map(
-        (line) =>
-          `${line.product.name}${
-            line.filling ? `, начинка: ${line.filling.label}` : ''
-          } — ${formatQuantity(line.quantity, line.product.pricing)}`,
-      ),
+      ...lines.map((line) => {
+        const optionsText = line.options
+          .map((option) => `${option.groupLabel}: ${option.optionLabel}`)
+          .join(', ');
+
+        return `${line.product.name}${
+          optionsText ? `, ${optionsText}` : ''
+        } — ${formatQuantity(line.quantity, line.product.pricing)}`;
+      }),
       `Итого: ${formatPrice(subtotal)}`,
     ].join('\n');
 
@@ -158,8 +161,11 @@ export function CartDrawer() {
             </div>
           ) : (
             lines.map((line) => {
-              const lineLabel = line.filling
-                ? `${line.product.name} с начинкой «${line.filling.label}»`
+              const optionsLabel = line.options
+                .map((option) => `${option.groupLabel}: ${option.optionLabel}`)
+                .join(', ');
+              const lineLabel = optionsLabel
+                ? `${line.product.name} (${optionsLabel})`
                 : line.product.name;
 
               return (
@@ -168,14 +174,24 @@ export function CartDrawer() {
                     {line.product.image ? (
                       <img src={line.product.image} alt="" loading="lazy" />
                     ) : (
-                      <CakeCardArt palette={line.product.palette} topping={line.product.topping} />
+                      <CakeCardArt
+                        palette={line.product.palette}
+                        topping={line.product.topping}
+                        selectedOptionIds={line.options.map((option) => option.optionId)}
+                      />
                     )}
                   </div>
 
                   <div>
                     <p className={styles.name}>{line.product.name}</p>
-                    {line.filling && (
-                      <p className={styles.filling}>Начинка: {line.filling.label}</p>
+                    {line.options.length > 0 && (
+                      <ul className={styles.optionsList}>
+                        {line.options.map((option) => (
+                          <li key={option.groupId}>
+                            {option.groupLabel}: {option.optionLabel}
+                          </li>
+                        ))}
+                      </ul>
                     )}
                     <p className={styles.each}>
                       {line.product.pricing === 'perKg'

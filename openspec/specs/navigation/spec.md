@@ -45,7 +45,12 @@ The cart button SHALL show the current item count and SHALL open the cart.
 - **AND** нажатие открывает корзину
 
 ### Requirement: Меню в подвале
-The footer SHALL let the user jump to a category of the catalogue.
+The footer SHALL offer the same categories as the catalogue filter — «Все», «Торты», «Пирожные», «Трайфлы», «Капкейки», «Бомбоньерки», «Кейкпопсы и эскимо» — and SHALL let the user jump to a category of the catalogue.
+
+#### Scenario: Состав меню в подвале
+- **WHEN** пользователь смотрит на меню в подвале
+- **THEN** он видит «Все», «Торты», «Пирожные», «Трайфлы», «Капкейки», «Бомбоньерки», «Кейкпопсы и эскимо»
+- **AND** пункта «Тарталетки» среди них нет
 
 #### Scenario: Выбор категории в подвале
 - **WHEN** пользователь выбирает «Торты» в подвале

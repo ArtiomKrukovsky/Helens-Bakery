@@ -1,4 +1,5 @@
 import { INSTAGRAM_URL } from '../../config';
+import { categories } from '../../data/products';
 import type { CategoryId } from '../../types';
 import { Logo } from '../Logo/Logo';
 import styles from './Footer.module.css';
@@ -17,49 +18,25 @@ export function Footer({ onSelectCategory }: FooterProps) {
               <Logo tone="light" />
             </a>
             <p className={styles.blurb}>
-              Сладкому подарку повод не нужен. Торты, пирожные и тарталетки ручной работы.
+              Сладкому подарку повод не нужен. Пеку торты, пирожные, трайфлы, капкейки,
+              бомбоньерки, кейкпопсы и эскимо ручной работы.
             </p>
           </div>
 
           <nav aria-label="Меню">
             <h2 className={styles.heading}>Меню</h2>
             <ul className={styles.list}>
-              <li>
-                <button
-                  type="button"
-                  className={styles.linkButton}
-                  onClick={() => onSelectCategory('all')}
-                >
-                  Все
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  className={styles.linkButton}
-                  onClick={() => onSelectCategory('cakes')}
-                >
-                  Торты
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  className={styles.linkButton}
-                  onClick={() => onSelectCategory('desserts')}
-                >
-                  Пирожные
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  className={styles.linkButton}
-                  onClick={() => onSelectCategory('tartelettes')}
-                >
-                  Тарталетки
-                </button>
-              </li>
+              {categories.map((category) => (
+                <li key={category.id}>
+                  <button
+                    type="button"
+                    className={styles.linkButton}
+                    onClick={() => onSelectCategory(category.id)}
+                  >
+                    {category.label}
+                  </button>
+                </li>
+              ))}
             </ul>
           </nav>
         </div>
