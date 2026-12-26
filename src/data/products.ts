@@ -198,6 +198,7 @@ const palettes = {
 export const products: Product[] = [
   {
     id: 'classic-honey',
+    image: '/images/products/classic-honey.jpg',
     name: 'Классический медовик',
     category: 'cakes',
     pricing: 'perKg',
@@ -212,6 +213,7 @@ export const products: Product[] = [
   },
   {
     id: 'open-honey',
+    image: '/images/products/open-honey.jpg',
     name: 'Открытый медовик',
     category: 'cakes',
     pricing: 'perKg',
@@ -235,6 +237,7 @@ export const products: Product[] = [
   },
   {
     id: 'napoleon',
+    image: '/images/products/napoleon.jpg',
     name: 'Наполеон',
     category: 'cakes',
     pricing: 'perKg',
@@ -248,6 +251,7 @@ export const products: Product[] = [
   },
   {
     id: 'three-chocolate',
+    image: '/images/products/three-chocolate.jpg',
     name: 'Муссовый Три шоколада',
     category: 'cakes',
     pricing: 'perKg',
@@ -261,6 +265,7 @@ export const products: Product[] = [
   },
   {
     id: 'ferrero-rocher',
+    image: '/images/products/ferrero-rocher.jpg',
     name: 'Ferrero Rocher',
     category: 'cakes',
     pricing: 'perKg',
@@ -274,6 +279,7 @@ export const products: Product[] = [
   },
   {
     id: 'caramel-apple',
+    image: '/images/products/caramel-apple.jpg',
     name: 'Карамельное яблоко',
     category: 'cakes',
     pricing: 'perKg',
@@ -287,6 +293,7 @@ export const products: Product[] = [
   },
   {
     id: 'coffee',
+    image: '/images/products/coffee.jpg',
     name: 'Кофейный',
     category: 'cakes',
     pricing: 'perKg',
@@ -300,6 +307,7 @@ export const products: Product[] = [
   },
   {
     id: 'red-velvet',
+    image: '/images/products/red-velvet.jpg',
     name: 'Красный бархат',
     category: 'cakes',
     pricing: 'perKg',
@@ -316,6 +324,7 @@ export const products: Product[] = [
   },
   {
     id: 'chocolate-cherry',
+    image: '/images/products/chocolate-cherry.jpg',
     name: 'Шоколадная вишня',
     category: 'cakes',
     pricing: 'perKg',
@@ -329,6 +338,7 @@ export const products: Product[] = [
   },
   {
     id: 'creamy-strawberry',
+    image: '/images/products/creamy-strawberry.jpg',
     name: 'Сливочная клубника',
     category: 'cakes',
     pricing: 'perKg',
@@ -342,6 +352,7 @@ export const products: Product[] = [
   },
   {
     id: 'carrot-cake',
+    image: '/images/products/carrot-cake.jpg',
     name: 'Морковный',
     category: 'cakes',
     pricing: 'perKg',
@@ -355,6 +366,7 @@ export const products: Product[] = [
   },
   {
     id: 'milk-girl',
+    image: '/images/products/milk-girl.jpg',
     name: 'Молочная девочка',
     category: 'cakes',
     pricing: 'perKg',
@@ -369,6 +381,7 @@ export const products: Product[] = [
   },
   {
     id: 'meringue-roll',
+    image: '/images/products/meringue-roll.jpg',
     name: 'Меренговый рулет',
     category: 'cakes',
     pricing: 'perPiece',
@@ -386,6 +399,7 @@ export const products: Product[] = [
   },
   {
     id: 'choux',
+    image: '/images/products/choux.jpg',
     name: 'Шу',
     category: 'desserts',
     pricing: 'perKg',
@@ -400,6 +414,7 @@ export const products: Product[] = [
   },
   {
     id: 'mousse-cakes',
+    image: '/images/products/mousse-cakes.jpg',
     name: 'Муссовые пирожные',
     category: 'desserts',
     pricing: 'perPiece',
@@ -415,6 +430,7 @@ export const products: Product[] = [
   },
   {
     id: 'milka',
+    image: '/images/products/milka.jpg',
     name: 'Милка',
     category: 'desserts',
     pricing: 'perPiece',
@@ -428,6 +444,7 @@ export const products: Product[] = [
   },
   {
     id: 'trifle-vanilla',
+    image: '/images/products/trifle-vanilla.jpg',
     name: 'Трайфл ванильный',
     category: 'trifles',
     pricing: 'perPiece',
@@ -443,6 +460,7 @@ export const products: Product[] = [
   },
   {
     id: 'trifle-carrot',
+    image: '/images/products/trifle-carrot.jpg',
     name: 'Трайфл морковный',
     category: 'trifles',
     pricing: 'perPiece',
@@ -458,6 +476,7 @@ export const products: Product[] = [
   },
   {
     id: 'trifle-chocolate',
+    image: '/images/products/trifle-chocolate.jpg',
     name: 'Трайфл шоколадный',
     category: 'trifles',
     pricing: 'perPiece',
@@ -473,6 +492,7 @@ export const products: Product[] = [
   },
   {
     id: 'trifle-honey',
+    image: '/images/products/trifle-honey.jpg',
     name: 'Трайфл медовый',
     category: 'trifles',
     pricing: 'perPiece',
@@ -488,6 +508,7 @@ export const products: Product[] = [
   },
   {
     id: 'trifle-napoleon',
+    image: '/images/products/trifle-napoleon.jpg',
     name: 'Трайфл «Наполеон»',
     category: 'trifles',
     pricing: 'perPiece',
@@ -503,6 +524,7 @@ export const products: Product[] = [
   },
   {
     id: 'cupcake-vanilla',
+    image: '/images/products/cupcake-vanilla.jpg',
     name: 'Капкейк ванильный',
     category: 'cupcakes',
     pricing: 'perPiece',
@@ -517,6 +539,7 @@ export const products: Product[] = [
   },
   {
     id: 'cupcake-carrot',
+    image: '/images/products/cupcake-carrot.jpg',
     name: 'Капкейк морковный',
     category: 'cupcakes',
     pricing: 'perPiece',
@@ -531,6 +554,7 @@ export const products: Product[] = [
   },
   {
     id: 'cupcake-chocolate',
+    image: '/images/products/cupcake-chocolate.jpg',
     name: 'Капкейк шоколадный',
     category: 'cupcakes',
     pricing: 'perPiece',
@@ -545,6 +569,7 @@ export const products: Product[] = [
   },
   {
     id: 'cupcake-red-velvet',
+    image: '/images/products/cupcake-red-velvet.jpg',
     name: 'Капкейк «Красный бархат»',
     category: 'cupcakes',
     pricing: 'perPiece',
@@ -559,6 +584,7 @@ export const products: Product[] = [
   },
   {
     id: 'bonbonniere',
+    image: '/images/products/bonbonniere.jpg',
     name: 'Бомбоньерка',
     category: 'bonbonnieres',
     pricing: 'perPiece',
@@ -586,6 +612,7 @@ export const products: Product[] = [
   },
   {
     id: 'eskimo',
+    image: '/images/products/eskimo.jpg',
     name: 'Эскимо',
     category: 'pops',
     pricing: 'perPiece',
@@ -599,6 +626,7 @@ export const products: Product[] = [
   },
   {
     id: 'cake-pop-round',
+    image: '/images/products/cake-pop-round.jpg',
     name: 'Кейкпопс круглый',
     category: 'pops',
     pricing: 'perPiece',
