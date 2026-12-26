@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Announcement } from './components/Announcement/Announcement';
 import { CartDrawer } from './components/CartDrawer/CartDrawer';
 import { Delivery } from './components/Delivery/Delivery';
@@ -9,14 +9,17 @@ import { HowToOrder } from './components/HowToOrder/HowToOrder';
 import { ProductGrid } from './components/ProductGrid/ProductGrid';
 import { CartProvider } from './context/CartProvider';
 import { ToastProvider } from './context/ToastProvider';
-import type { CategoryId } from './types';
+import type { CatalogNavigationRequest, CategoryId } from './types';
 
 export default function App() {
   const [activeCategory, setActiveCategory] = useState<CategoryId>('all');
+  const [navigationRequest, setNavigationRequest] = useState<CatalogNavigationRequest | null>(null);
+  const nonceRef = useRef(0);
 
   const handleFooterCategory = useCallback((category: CategoryId) => {
     setActiveCategory(category);
-    document.getElementById('cakes')?.scrollIntoView({ behavior: 'smooth' });
+    nonceRef.current += 1;
+    setNavigationRequest({ category, nonce: nonceRef.current });
   }, []);
 
   return (
@@ -31,7 +34,11 @@ export default function App() {
 
         <main>
           <Hero />
-          <ProductGrid activeCategory={activeCategory} onCategoryChange={setActiveCategory} />
+          <ProductGrid
+            activeCategory={activeCategory}
+            onCategoryChange={setActiveCategory}
+            navigationRequest={navigationRequest}
+          />
           <HowToOrder />
           <Delivery />
         </main>

@@ -12,6 +12,12 @@ export interface Category {
   label: string;
 }
 
+/** Request from the footer to scroll the catalogue to a section. */
+export interface CatalogNavigationRequest {
+  category: CategoryId;
+  nonce: number;
+}
+
 export type Pricing = 'perKg' | 'perPiece';
 
 export interface ProductOption {
