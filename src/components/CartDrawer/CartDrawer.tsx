@@ -3,6 +3,7 @@ import { INSTAGRAM_URL } from '../../config';
 import { useCart } from '../../context/cartContext';
 import { useToast } from '../../context/toastContext';
 import { formatPrice, formatQuantity } from '../../lib/format';
+import { buildOrderMessage } from '../../lib/orderMessage';
 import { CakeCardArt } from '../art/CakeArt';
 import styles from './CartDrawer.module.css';
 
@@ -72,18 +73,7 @@ export function CartDrawer() {
   }, [isOpen, lines.length]);
 
   async function handleCopyOrder() {
-    const order = [
-      ...lines.map((line) => {
-        const optionsText = line.options
-          .map((option) => `${option.groupLabel}: ${option.optionLabel}`)
-          .join(', ');
-
-        return `${line.product.name}${
-          optionsText ? `, ${optionsText}` : ''
-        } — ${formatQuantity(line.quantity, line.product.pricing)}`;
-      }),
-      `Итого: ${formatPrice(subtotal)}`,
-    ].join('\n');
+    const order = buildOrderMessage(lines, subtotal);
 
     try {
       await navigator.clipboard.writeText(order);
