@@ -225,11 +225,21 @@ export function CakeConfigurator({
 
         <div className={styles.layout}>
           <div className={styles.preview}>
-            <CakeCardArt
-              palette={product.palette}
-              topping={product.topping}
-              selectedOptionIds={Object.values(selection)}
-            />
+            {product.image ? (
+              <img
+                className={styles.previewImage}
+                src={product.image}
+                alt={product.name}
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <CakeCardArt
+                palette={product.palette}
+                topping={product.topping}
+                selectedOptionIds={Object.values(selection)}
+              />
+            )}
             <p className={styles.previewLabel} aria-live="polite">
               {previewLabel}
             </p>

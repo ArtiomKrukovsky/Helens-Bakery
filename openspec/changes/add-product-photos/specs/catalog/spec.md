@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: У каждой позиции каталога есть своя фотография
-Every catalogue item SHALL have its own local photorealistic square photo matching its name and description. Cards SHALL show this photo instead of the illustrated fallback, with the item name as alt text, and cart lines SHALL use the same photo.
+Every catalogue item SHALL have its own local photorealistic square photo matching its name and description. Cards SHALL show this photo instead of the illustrated fallback, with the item name as alt text, cart lines SHALL use the same photo, and the configure dialog preview SHALL show the same photo.
 
 #### Scenario: Все позиции с фотографиями
 - **WHEN** пользователь просматривает витрину
@@ -25,6 +25,12 @@ Every catalogue item SHALL have its own local photorealistic square photo matchi
 #### Scenario: Фото в корзине
 - **WHEN** пользователь добавляет позицию в корзину
 - **THEN** в строке заказа показана та же фотография, что и на карточке
+
+#### Scenario: Фото в диалоге настройки
+- **WHEN** пользователь открывает настройку позиции с опциями
+- **THEN** в превью диалога показана та же фотография, что и на карточке
+- **AND** подпись с выбранными опциями остаётся видна и обновляется при выборе
+- **AND** если у позиции не задана фотография, в превью показывается рисованная иллюстрация
 
 #### Scenario: Запасная иллюстрация
 - **WHEN** у позиции не задана фотография

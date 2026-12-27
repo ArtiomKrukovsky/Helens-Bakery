@@ -75,11 +75,16 @@
   background: var(--cream-2);
 }
 
-.preview svg {
+.preview svg,
+.previewImage {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.previewImage {
+  object-fit: cover;
 }
 
 .previewLabel {
