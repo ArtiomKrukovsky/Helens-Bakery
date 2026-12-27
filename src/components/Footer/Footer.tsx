@@ -8,6 +8,8 @@ interface FooterProps {
   onSelectCategory: (category: CategoryId) => void;
 }
 
+const footerCategories = categories.filter(({ id }) => id !== 'all');
+
 export function Footer({ onSelectCategory }: FooterProps) {
   return (
     <footer className={styles.footer}>
@@ -26,7 +28,7 @@ export function Footer({ onSelectCategory }: FooterProps) {
           <nav aria-label="Меню">
             <h2 className={styles.heading}>Меню</h2>
             <ul className={styles.list}>
-              {categories.map((category) => (
+              {footerCategories.map((category) => (
                 <li key={category.id}>
                   <button
                     type="button"

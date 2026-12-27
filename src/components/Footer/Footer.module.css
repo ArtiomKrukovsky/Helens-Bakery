@@ -6,7 +6,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: 32px;
 }
 
@@ -31,35 +31,35 @@
 }
 
 .list {
-  display: grid;
-  gap: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin: 0;
   padding: 0;
   font-size: 0.87rem;
   list-style: none;
 }
 
-.list a {
-  color: #d8c7b8;
-  transition: color 0.2s;
-}
-
-.list a:hover {
-  color: #fff;
-}
-
 .linkButton {
-  padding: 0;
-  border: 0;
-  background: none;
+  padding: 7px 14px;
+  border: 1px solid rgba(250, 245, 238, 0.22);
+  border-radius: 999px;
+  background: transparent;
   color: #d8c7b8;
   font: inherit;
+  font-size: 0.78rem;
+  line-height: 1.2;
   text-align: left;
-  transition: color 0.2s;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
 }
 
 .linkButton:hover {
-  color: #fff;
+  border-color: var(--cream);
+  background: var(--cream);
+  color: var(--ink);
 }
 
 .bottom {
@@ -90,7 +90,7 @@
   color: #fff;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 560px) {
   .grid {
     grid-template-columns: 1fr;
     gap: 28px;
