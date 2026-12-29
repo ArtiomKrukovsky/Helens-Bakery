@@ -13,15 +13,21 @@ export function formatQuantity(value: number, pricing: Pricing): string {
   return `${numberFormatter.format(value)} ${unit}`;
 }
 
+export function weightCaptionParts(
+  product: Pick<Product, 'pricing' | 'minQuantity' | 'weightLabel'>,
+): string[] {
+  if (product.pricing === 'perKg') {
+    const base = `вес от ${numberFormatter.format(product.minQuantity)} кг`;
+    return product.weightLabel ? [base, `1 шт. — ${product.weightLabel}`] : [base];
+  }
+
+  return [product.weightLabel ? `${product.weightLabel} за шт.` : 'за шт.'];
+}
+
 export function formatWeightCaption(
   product: Pick<Product, 'pricing' | 'minQuantity' | 'weightLabel'>,
 ): string {
-  if (product.pricing === 'perKg') {
-    const base = `вес от ${numberFormatter.format(product.minQuantity)} кг`;
-    return product.weightLabel ? `${base} · 1 шт. — ${product.weightLabel}` : base;
-  }
-
-  return product.weightLabel ? `${product.weightLabel} за шт.` : 'за шт.';
+  return weightCaptionParts(product).join(' · ');
 }
 
 export function formatDialogPrice(

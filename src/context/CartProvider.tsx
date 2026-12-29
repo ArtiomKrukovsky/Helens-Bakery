@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useReducer, useState, type ReactNode } from 'react';
 import { getOption } from '../data/options';
 import { products } from '../data/products';
+import { clampQuantity, roundQuantity, stepOf } from '../lib/quantity';
 import type { OptionGroup, Product, ProductOption } from '../types';
 import {
   CartContext,
@@ -11,8 +12,6 @@ import {
 } from './cartContext';
 
 const STORAGE_KEY = 'helens-cart-v2';
-const MAX_PIECES = 20;
-const MAX_KG = 10;
 const KEY_SEPARATOR = '::';
 const OPTIONS_SEPARATOR = '|';
 const OPTION_SEPARATOR = '=';
@@ -22,7 +21,7 @@ const productById = new Map(products.map((product) => [product.id, product]));
 type Quantities = Record<string, number>;
 
 type Action =
-  | { type: 'add'; key: string }
+  | { type: 'add'; key: string; quantity: number }
   | { type: 'increment'; key: string }
   | { type: 'decrement'; key: string }
   | { type: 'remove'; key: string };
@@ -144,22 +143,6 @@ function parseLineKey(key: string): LineMeta | undefined {
   };
 }
 
-function stepOf(product: Product): number {
-  return product.pricing === 'perKg' ? 0.5 : 1;
-}
-
-function maxOf(product: Product): number {
-  return product.pricing === 'perKg' ? MAX_KG : MAX_PIECES;
-}
-
-function roundQuantity(value: number): number {
-  return Math.round(value * 100) / 100;
-}
-
-function clamp(product: Product, value: number): number {
-  return Math.min(Math.max(roundQuantity(value), product.minQuantity), maxOf(product));
-}
-
 function reducer(state: Quantities, action: Action): Quantities {
   const meta = parseLineKey(action.key);
 
@@ -171,10 +154,14 @@ function reducer(state: Quantities, action: Action): Quantities {
   const step = stepOf(meta.product);
 
   switch (action.type) {
-    case 'add':
+    case 'add': {
+      const next = current === 0 ? action.quantity : current + action.quantity;
+      return { ...state, [action.key]: clampQuantity(meta.product, next) };
+    }
+
     case 'increment': {
       const next = current === 0 ? meta.product.minQuantity : current + step;
-      return { ...state, [action.key]: clamp(meta.product, next) };
+      return { ...state, [action.key]: clampQuantity(meta.product, next) };
     }
 
     case 'decrement': {
@@ -222,7 +209,7 @@ function loadQuantities(): Quantities {
       }
 
       if (typeof value === 'number' && Number.isFinite(value) && value > 0) {
-        quantities[key] = clamp(meta.product, value);
+        quantities[key] = clampQuantity(meta.product, value);
       }
     }
 
@@ -283,19 +270,22 @@ export function CartProvider({ children }: { children: ReactNode }) {
     [lines],
   );
 
-  const add = useCallback((productId: string, selection?: OptionSelection) => {
-    const product = productById.get(productId);
+  const add = useCallback(
+    (productId: string, selection?: OptionSelection, quantity?: number) => {
+      const product = productById.get(productId);
 
-    if (!product) {
-      return;
-    }
+      if (!product) {
+        return;
+      }
 
-    const key = buildLineKey(product, selection);
+      const key = buildLineKey(product, selection);
 
-    if (key) {
-      dispatch({ type: 'add', key });
-    }
-  }, []);
+      if (key) {
+        dispatch({ type: 'add', key, quantity: quantity ?? product.minQuantity });
+      }
+    },
+    [],
+  );
 
   const increment = useCallback((key: string) => dispatch({ type: 'increment', key }), []);
   const decrement = useCallback((key: string) => dispatch({ type: 'decrement', key }), []);

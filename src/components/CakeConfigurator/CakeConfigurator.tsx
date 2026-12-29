@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { getOption } from '../../data/options';
-import { formatDialogPrice } from '../../lib/format';
+import { formatDialogPrice, formatPrice, formatQuantity } from '../../lib/format';
+import { clampQuantity, maxOf, stepOf } from '../../lib/quantity';
 import type { OptionGroup, Product } from '../../types';
 import type { OptionSelection } from '../../context/cartContext';
 import { CakeCardArt } from '../art/CakeArt';
@@ -10,7 +11,7 @@ import styles from './CakeConfigurator.module.css';
 interface CakeConfiguratorProps {
   product: Product;
   onClose: () => void;
-  onConfirm: (selection: OptionSelection) => void;
+  onConfirm: (selection: OptionSelection, quantity: number) => void;
   returnFocusTo?: RefObject<HTMLElement | null>;
 }
 
@@ -34,9 +35,10 @@ export function CakeConfigurator({
 }: CakeConfiguratorProps) {
   const groups = product.optionGroups ?? [];
   const [selection, setSelection] = useState<OptionSelection>(() => initialSelection(product));
+  const [quantity, setQuantity] = useState(product.minQuantity);
   const [openAdvanced, setOpenAdvanced] = useState<Record<string, boolean>>({});
   const dialogRef = useRef<HTMLDivElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const confirmRef = useRef<HTMLButtonElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
   const previousOverflow = useRef('');
 
@@ -71,7 +73,7 @@ export function CakeConfigurator({
     document.body.style.overflow = 'hidden';
 
     const firstOption = dialogRef.current?.querySelector<HTMLInputElement>('input[type="radio"]');
-    (firstOption ?? closeRef.current)?.focus();
+    (firstOption ?? confirmRef.current)?.focus();
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
@@ -136,9 +138,13 @@ export function CakeConfigurator({
     setOpenAdvanced((current) => ({ ...current, [groupId]: !current[groupId] }));
   }
 
+  function changeQuantity(delta: number) {
+    setQuantity((current) => clampQuantity(product, current + delta * stepOf(product)));
+  }
+
   function handleConfirm() {
     if (requiredChosen) {
-      onConfirm(selection);
+      onConfirm(selection, quantity);
     }
   }
 
@@ -205,7 +211,6 @@ export function CakeConfigurator({
         aria-labelledby="configurator-title"
       >
         <button
-          ref={closeRef}
           type="button"
           className={styles.iconButton}
           onClick={onClose}
@@ -246,7 +251,9 @@ export function CakeConfigurator({
           </div>
 
           <div className={styles.panel}>
-            <p className={styles.eyebrow}>Настройте десерт</p>
+            <p className={styles.eyebrow}>
+              {groups.length > 0 ? 'Настройте десерт' : 'Количество'}
+            </p>
             <h2 id="configurator-title" className={styles.title}>
               {product.name}
             </h2>
@@ -294,14 +301,45 @@ export function CakeConfigurator({
               );
             })}
 
+            <fieldset className={styles.fieldset}>
+              <legend className={styles.legend}>Количество</legend>
+              <div className={styles.qtyRow}>
+                <div className={styles.stepper} role="group" aria-label="Количество">
+                  <button
+                    type="button"
+                    onClick={() => changeQuantity(-1)}
+                    disabled={quantity <= product.minQuantity}
+                    aria-label="Уменьшить количество"
+                  >
+                    −
+                  </button>
+                  <span className={styles.qtyValue} aria-live="polite">
+                    {formatQuantity(quantity, product.pricing)}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => changeQuantity(1)}
+                    disabled={quantity >= maxOf(product)}
+                    aria-label="Увеличить количество"
+                  >
+                    +
+                  </button>
+                </div>
+                <p className={styles.qtyHint}>
+                  {product.pricing === 'perKg' ? 'Шаг 0,5 кг · до 10 кг' : 'Шаг 1 шт. · до 20 шт.'}
+                </p>
+              </div>
+            </fieldset>
+
             <div className={styles.foot}>
               <button
+                ref={confirmRef}
                 type="button"
                 className="btn btnPrimary btnBlock"
                 onClick={handleConfirm}
                 disabled={!requiredChosen}
               >
-                Добавить в корзину
+                Добавить в корзину · {formatPrice(product.price * quantity)}
               </button>
               <button type="button" className={styles.cancel} onClick={onClose}>
                 Отмена

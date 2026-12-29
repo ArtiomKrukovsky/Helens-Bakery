@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { useCart, type OptionSelection } from '../../context/cartContext';
 import { useToast } from '../../context/toastContext';
 import { categoryLabel } from '../../data/products';
-import { formatPrice, formatWeightCaption } from '../../lib/format';
+import { formatPrice, weightCaptionParts } from '../../lib/format';
 import type { Product } from '../../types';
 import { CakeCardArt } from '../art/CakeArt';
 import { CakeConfigurator } from '../CakeConfigurator/CakeConfigurator';
@@ -15,7 +15,7 @@ export function ProductCard({ product }: { product: Product }) {
   const [configuring, setConfiguring] = useState(false);
   const addButtonRef = useRef<HTMLButtonElement>(null);
   const timer = useRef<number | undefined>(undefined);
-  const hasOptions = Boolean(product.optionGroups?.length);
+  const chooseLabel = product.pricing === 'perKg' ? 'Выбрать вес' : 'Выбрать количество';
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -26,18 +26,11 @@ export function ProductCard({ product }: { product: Product }) {
   }
 
   function handleAdd() {
-    if (hasOptions) {
-      setConfiguring(true);
-      return;
-    }
-
-    add(product.id);
-    notify(`«${product.name}» в корзине`);
-    flashAdded();
+    setConfiguring(true);
   }
 
-  function handleConfigured(selection: OptionSelection) {
-    add(product.id, selection);
+  function handleConfigured(selection: OptionSelection, quantity: number) {
+    add(product.id, selection, quantity);
     notify(`«${product.name}» в корзине`);
     flashAdded();
     setConfiguring(false);
@@ -68,7 +61,14 @@ export function ProductCard({ product }: { product: Product }) {
             {product.pricing === 'perKg'
               ? `${formatPrice(product.price)}/кг`
               : formatPrice(product.price)}
-            <small>{formatWeightCaption(product)}</small>
+            <small>
+              {weightCaptionParts(product).map((part, index) => (
+                <Fragment key={part}>
+                  {index > 0 && ' · '}
+                  <span className={styles.nowrap}>{part}</span>
+                </Fragment>
+              ))}
+            </small>
           </div>
 
           <button
@@ -77,11 +77,11 @@ export function ProductCard({ product }: { product: Product }) {
             className={`${styles.addButton} ${added ? styles.added : ''}`}
             onClick={handleAdd}
             aria-label={
-              added ? `«${product.name}» в корзине` : `Добавить «${product.name}» в корзину`
+              added ? `«${product.name}» в корзине` : `${chooseLabel} «${product.name}»`
             }
           >
-            {added ? <CheckIcon /> : <PlusIcon />}
-            <span>{added ? 'Добавлено' : 'В корзину'}</span>
+            <span>{added ? 'Добавлено' : 'Выбрать…'}</span>
+            {added ? <CheckIcon /> : <ChevronIcon />}
           </button>
         </div>
       </div>
@@ -98,7 +98,7 @@ export function ProductCard({ product }: { product: Product }) {
   );
 }
 
-function PlusIcon() {
+function ChevronIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -106,9 +106,10 @@ function PlusIcon() {
       stroke="currentColor"
       strokeWidth="2"
       strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d="M12 5v14M5 12h14" />
+      <path d="m9 6 6 6-6 6" />
     </svg>
   );
 }

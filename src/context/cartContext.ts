@@ -24,7 +24,7 @@ export interface CartValue {
   count: number;
   subtotal: number;
   isOpen: boolean;
-  add: (productId: string, selection?: OptionSelection) => void;
+  add: (productId: string, selection?: OptionSelection, quantity?: number) => void;
   increment: (lineKey: string) => void;
   decrement: (lineKey: string) => void;
   remove: (lineKey: string) => void;

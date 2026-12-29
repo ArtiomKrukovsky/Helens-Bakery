@@ -97,6 +97,7 @@
 
 .footer {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
@@ -104,6 +105,7 @@
 }
 
 .price {
+  min-width: 0;
   font-family: var(--font-display);
   font-size: 1.55rem;
   font-weight: 500;
@@ -120,8 +122,13 @@
   letter-spacing: 0.04em;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .addButton {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: 7px;
   padding: 10px 16px;
@@ -138,6 +145,7 @@
 }
 
 .addButton svg {
+  flex: 0 0 auto;
   width: 13px;
   height: 13px;
 }
