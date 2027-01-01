@@ -11,6 +11,8 @@ interface FooterProps {
 const footerCategories = categories.filter(({ id }) => id !== 'all');
 
 export function Footer({ onSelectCategory }: FooterProps) {
+  const year = new Date().getFullYear();
+
   return (
     <footer className={styles.footer}>
       <div className="wrap">
@@ -44,15 +46,25 @@ export function Footer({ onSelectCategory }: FooterProps) {
         </div>
 
         <div className={styles.bottom}>
-          <span>© 2026 Helen's Bakery. Испечено с маслом и терпением.</span>
-          <a
-            className={styles.contact}
-            href={INSTAGRAM_URL}
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            Написать в Instagram <span aria-hidden="true">→</span>
-          </a>
+          <span>© {year} Helen's Bakery. Испечено с маслом и терпением.</span>
+          <div className={styles.bottomLinks}>
+            <a
+              className={styles.privacyLink}
+              href="/privacy.html"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Политика конфиденциальности
+            </a>
+            <a
+              className={styles.contact}
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Написать в Instagram <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </div>
     </footer>

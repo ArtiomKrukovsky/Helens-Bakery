@@ -39,3 +39,25 @@ export function formatDialogPrice(
 
   return `${formatPrice(product.price)} · ${formatWeightCaption(product)}`;
 }
+
+const orderDayFormatter = new Intl.DateTimeFormat('ru-RU', {
+  day: 'numeric',
+  month: 'long',
+  timeZone: 'Europe/Minsk',
+});
+
+const orderYearFormatter = new Intl.DateTimeFormat('ru-RU', {
+  year: 'numeric',
+  timeZone: 'Europe/Minsk',
+});
+
+/** «5 января 2027» for an ISO timestamp, shown in Minsk time. */
+export function formatOrderDate(iso: string): string {
+  const date = new Date(iso);
+
+  if (Number.isNaN(date.getTime())) {
+    return iso;
+  }
+
+  return `${orderDayFormatter.format(date)} ${orderYearFormatter.format(date)}`;
+}

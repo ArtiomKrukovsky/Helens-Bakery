@@ -24,7 +24,8 @@ type Action =
   | { type: 'add'; key: string; quantity: number }
   | { type: 'increment'; key: string }
   | { type: 'decrement'; key: string }
-  | { type: 'remove'; key: string };
+  | { type: 'remove'; key: string }
+  | { type: 'clear' };
 
 interface ResolvedOption {
   group: OptionGroup;
@@ -144,6 +145,10 @@ function parseLineKey(key: string): LineMeta | undefined {
 }
 
 function reducer(state: Quantities, action: Action): Quantities {
+  if (action.type === 'clear') {
+    return {};
+  }
+
   const meta = parseLineKey(action.key);
 
   if (!meta) {
@@ -290,6 +295,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const increment = useCallback((key: string) => dispatch({ type: 'increment', key }), []);
   const decrement = useCallback((key: string) => dispatch({ type: 'decrement', key }), []);
   const remove = useCallback((key: string) => dispatch({ type: 'remove', key }), []);
+  const clear = useCallback(() => dispatch({ type: 'clear' }), []);
   const open = useCallback(() => setIsOpen(true), []);
   const close = useCallback(() => setIsOpen(false), []);
 
@@ -303,10 +309,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
       increment,
       decrement,
       remove,
+      clear,
       open,
       close,
     }),
-    [lines, count, subtotal, isOpen, add, increment, decrement, remove, open, close],
+    [lines, count, subtotal, isOpen, add, increment, decrement, remove, clear, open, close],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FAF5EE" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>Политика конфиденциальности — Helen's Bakery</title>
+    <style>
+      :root {
+        --cream: #faf5ee;
+        --cream-2: #f3e9dd;
+        --paper: #fffdfa;
+        --ink: #2b1d16;
+        --ink-soft: #6e5b4e;
+        --berry: #a8453f;
+        --berry-dark: #8b352f;
+        --line: rgba(43, 29, 22, 0.12);
+        --line-strong: rgba(43, 29, 22, 0.22);
+        --radius: 16px;
+        --shadow: 0 18px 40px -22px rgba(43, 29, 22, 0.35);
+        --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+        --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scrollbar-gutter: stable;
+      }
+
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--berry-dark);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        transition: color 0.2s;
+      }
+
+      a:hover {
+        color: var(--berry);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--berry);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+
+      .topbar {
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+      }
+
+      .topbarInner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 24px;
+        width: min(100% - 40px, 920px);
+        margin-inline: auto;
+        padding: 16px 0;
+      }
+
+      .brand {
+        display: inline-flex;
+        flex-direction: column;
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .brand strong {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.01em;
+      }
+
+      .brand small {
+        margin-top: 3px;
+        color: var(--ink-soft);
+        font-size: 0.64rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .backLink {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 14px;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        color: var(--ink);
+        font-size: 0.78rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition:
+          background-color 0.2s,
+          color 0.2s,
+          border-color 0.2s;
+      }
+
+      .backLink:hover {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: var(--cream);
+      }
+
+      main {
+        width: min(100% - 40px, 920px);
+        margin-inline: auto;
+        padding: 48px 0 72px;
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        color: var(--berry);
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-family: var(--font-display);
+        font-size: clamp(2.1rem, 5vw, 3.1rem);
+        font-weight: 500;
+        line-height: 1.05;
+        letter-spacing: -0.01em;
+      }
+
+      .meta {
+        margin: 0 0 28px;
+        color: var(--ink-soft);
+        font-size: 0.8rem;
+      }
+
+      .card {
+        padding: clamp(20px, 4vw, 36px);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--paper);
+        box-shadow: var(--shadow);
+      }
+
+      .intro {
+        margin: 0 0 4px;
+        color: var(--ink);
+        font-size: 0.96rem;
+      }
+
+      section + section {
+        margin-top: 28px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+
+      h2 {
+        margin: 0 0 10px;
+        font-family: var(--font-display);
+        font-size: 1.42rem;
+        font-weight: 600;
+        line-height: 1.15;
+        color: var(--ink);
+      }
+
+      p {
+        margin: 0 0 12px;
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+      }
+
+      p:last-child {
+        margin-bottom: 0;
+      }
+
+      ul {
+        margin: 0 0 12px;
+        padding: 0 0 0 20px;
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+      }
+
+      li + li {
+        margin-top: 6px;
+      }
+
+      li::marker {
+        color: var(--berry);
+      }
+
+      strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      footer {
+        width: min(100% - 40px, 920px);
+        margin-inline: auto;
+        padding: 0 0 36px;
+        color: var(--ink-soft);
+        font-size: 0.76rem;
+      }
+
+      @media (max-width: 560px) {
+        .topbarInner,
+        main,
+        footer {
+          width: calc(100% - 32px);
+        }
+
+        main {
+          padding: 32px 0 48px;
+        }
+
+        .card {
+          padding: 20px 16px;
+        }
+
+        h2 {
+          font-size: 1.26rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbarInner">
+        <a class="brand" href="/" aria-label="Helen's Bakery — на витрину">
+          <strong>Helen's Bakery</strong>
+          <small>десерты ручной работы</small>
+        </a>
+        <a class="backLink" href="/">← На витрину</a>
+      </div>
+    </header>
+
+    <main>
+      <p class="eyebrow">Документы</p>
+      <h1>Политика конфиденциальности</h1>
+      <p class="meta">Последнее обновление: 2 января 2027 года</p>
+
+      <div class="card">
+        <p class="intro">
+          Здесь я объясняю, какие данные получаю, когда вы оформляете заказ на сайте Helen's Bakery,
+          зачем они нужны, кому передаются и как попросить их удалить.
+        </p>
+
+        <section>
+          <h2>Кто обрабатывает данные</h2>
+          <p>
+            Персональные данные обрабатываю я, кондитерская Helen's Bakery (Гродно). Связаться со
+            мной по вопросам заказа и персональных данных можно только в Instagram:
+            <a
+              href="https://www.instagram.com/helen_bakery_grodno/"
+              target="_blank"
+              rel="noreferrer noopener"
+              >написать мне в Instagram</a
+            >.
+          </p>
+        </section>
+
+        <section>
+          <h2>Какие данные я собираю</h2>
+          <p>Когда вы заполняете форму оформления заказа, я получаю только то, что вы указали сами:</p>
+          <ul>
+            <li>имя, как к вам обращаться;</li>
+            <li>контакт для связи — телефон, Telegram или Instagram;</li>
+            <li>дату получения заказа;</li>
+            <li>способ получения — самовывоз или доставка;</li>
+            <li>комментарий к заказу, если вы его оставили;</li>
+            <li>состав заказа: позиции, опции, количество и итоговую сумму.</li>
+          </ul>
+          <p>
+            Адрес доставки сайт не собирает и не передаёт: если вы выбрали «Доставка», адрес и
+            стоимость доставки я согласую с вами при подтверждении заказа.
+          </p>
+          <p>
+            Корзина с выбранными десертами, опциями и количеством хранится в локальном хранилище
+            вашего браузера (<strong>localStorage</strong>), чтобы не пропасть при обновлении
+            страницы. Имени, контакта и комментария там нет. Я не использую cookies, счётчики
+            аналитики и не собираю данные о вас автоматически.
+          </p>
+        </section>
+
+        <section>
+          <h2>Зачем нужны данные</h2>
+          <p>
+            Только чтобы принять заказ, связаться с вами для его подтверждения и согласовать дату,
+            состав и способ получения — самовывоз или доставку, а для доставки — адрес и стоимость.
+            Я не отправляю рекламные рассылки и не передаю ваши данные для маркетинга.
+          </p>
+        </section>
+
+        <section>
+          <h2>На каком основании</h2>
+          <p>
+            Данные обрабатываются на основании вашего согласия: в форме оформления вы отмечаете пункт
+            «Даю согласие на обработку персональных данных». Согласие добровольное; без него заказ
+            через сайт отправить не получится. Отозвать согласие можно в любой момент — напишите мне
+            в Instagram.
+          </p>
+        </section>
+
+        <section>
+          <h2>Кому передаются данные</h2>
+          <p>При открытии сайта и отправке заказа задействованы такие сервисы:</p>
+          <ul>
+            <li>
+              <strong>Cloudflare Workers</strong> — облачный сервис, который принимает форму заказа,
+              проверяет её и пересылает уведомление;
+            </li>
+            <li>
+              <strong>Telegram</strong> — мессенджер, в который приходит уведомление о заказе в мой
+              закрытый чат с ботом;
+            </li>
+            <li>
+              <strong>Google Fonts</strong> — сервис шрифтов: при открытии любой страницы сайта
+              браузер запрашивает у Google файлы шрифтов и передаёт технические данные (IP-адрес,
+              сведения о браузере). Данные формы туда не попадают.
+            </li>
+          </ul>
+          <p>
+            Серверы Cloudflare и Telegram могут находиться в других странах, поэтому возможна
+            передача данных за пределы страны вашего проживания. Никому другому данные не
+            передаю и не продаю. Копию заказа на электронную почту я не отправляю.
+          </p>
+        </section>
+
+        <section>
+          <h2>Сколько хранятся данные</h2>
+          <p>
+            Сайт и серверная часть не сохраняют данные формы в браузере и не ведут базу заказов.
+            Cloudflare как провайдер может вести обычные технические журналы запросов без
+            содержимого формы. Уведомление с заказом в Telegram я удаляю после выполнения заказа.
+            Если хотите, чтобы я удалил сообщение с вашими данными раньше или исправил их, напишите
+            мне в Instagram — сделаю это.
+          </p>
+        </section>
+
+        <section>
+          <h2>Ваши права</h2>
+          <p>Вы можете:</p>
+          <ul>
+            <li>узнать, какие ваши данные у меня есть;</li>
+            <li>попросить исправить или удалить их;</li>
+            <li>отозвать согласие на обработку;</li>
+            <li>задать вопрос о том, как обрабатываются ваши данные.</li>
+          </ul>
+          <p>
+            Для этого достаточно написать мне в Instagram. Отвечу и помогу разобраться.
+          </p>
+        </section>
+
+        <section>
+          <h2>Связь со мной</h2>
+          <p>
+            Единственный публичный канал связи — Instagram:
+            <a
+              href="https://www.instagram.com/helen_bakery_grodno/"
+              target="_blank"
+              rel="noreferrer noopener"
+              >@helen_bakery_grodno</a
+            >. Других публичных контактов на сайте нет.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      © <span id="year">2027</span> Helen's Bakery. Испечено с маслом и терпением.
+    </footer>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

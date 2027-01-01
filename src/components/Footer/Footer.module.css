@@ -75,6 +75,29 @@
   font-size: 0.75rem;
 }
 
+.bottomLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+}
+
+.privacyLink {
+  color: #b7a392;
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
+}
+
+.privacyLink:hover {
+  color: #fff;
+  text-decoration-color: currentColor;
+}
+
 .contact {
   display: inline-flex;
   align-items: center;
@@ -99,5 +122,11 @@
   .bottom {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .bottomLinks {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
   }
 }

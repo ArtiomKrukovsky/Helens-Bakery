@@ -1,0 +1,6 @@
+name = "helens-bakery-order"
+main = "src/index.js"
+compatibility_date = "2027-01-01"
+
+[vars]
+ALLOWED_ORIGINS = "http://localhost:5173"

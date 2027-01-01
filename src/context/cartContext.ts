@@ -28,6 +28,7 @@ export interface CartValue {
   increment: (lineKey: string) => void;
   decrement: (lineKey: string) => void;
   remove: (lineKey: string) => void;
+  clear: () => void;
   open: () => void;
   close: () => void;
 }

@@ -10,7 +10,8 @@ export function Delivery() {
             <p className="eyebrow">Доставка</p>
             <h2 className="sectionTitle">Как получить заказ</h2>
             <p className="sectionLead">
-              Два варианта: забрать самому или получить курьером. Детали — в Instagram.
+              Два варианта: забрать самому или получить курьером. Выберете способ при оформлении
+              заказа.
             </p>
           </div>
         </div>
@@ -36,7 +37,7 @@ export function Delivery() {
                 </span>
                 <span>
                   <strong>Гродно, р-н Фолюш</strong>
-                  <small>точный адрес — при оформлении</small>
+                  <small>точный адрес — при подтверждении</small>
                 </span>
               </li>
             </ul>

@@ -20,6 +20,28 @@ export interface CatalogNavigationRequest {
 
 export type Pricing = 'perKg' | 'perPiece';
 
+export interface OrderSnapshotOption {
+  groupLabel: string;
+  optionLabel: string;
+}
+
+export interface OrderSnapshotItem {
+  key: string;
+  name: string;
+  pricing: Pricing;
+  quantity: number;
+  lineTotal: number;
+  options: OrderSnapshotOption[];
+}
+
+/** What the success step may show: no customer name or contact. */
+export interface OrderSnapshot {
+  orderId: string;
+  createdAt: string;
+  items: OrderSnapshotItem[];
+  total: number;
+}
+
 export interface ProductOption {
   id: string;
   label: string;
