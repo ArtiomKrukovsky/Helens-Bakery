@@ -5,6 +5,9 @@ import worker, {
   formatNumber,
   formatPrice,
   generateOrderNumber,
+  isValidBelarusianPhone,
+  isValidContact,
+  isValidReceiptTime,
   truncateTelegramText,
   validateOrderPayload,
 } from './index.js';
@@ -23,6 +26,7 @@ function validPayload(overrides = {}) {
   return {
     customer: { name: 'Анна', contact: '+375 29 000-00-00' },
     receiptDate: '2099-01-05',
+    receiptTime: '19:30',
     fulfillment: 'pickup',
     comment: 'Надпись «С днём рождения»',
     items: [
@@ -221,11 +225,67 @@ test('invalid payload returns generic 400 without echoing entered values', async
   });
 });
 
+test('foreign phone contact returns 400 invalid_request and sends nothing to Telegram', async () => {
+  await withMockFetch(telegramOk, async (calls) => {
+    const response = await worker.fetch(
+      makeRequest(validPayload({ customer: { name: 'Анна', contact: '+7 999 123-45-67' } })),
+      ENV,
+    );
+    const text = await response.text();
+
+    assert.equal(response.status, 400);
+    assert.deepEqual(JSON.parse(text), { ok: false, error: 'invalid_request' });
+    assert.equal(text.includes('+7'), false);
+    assert.equal(calls.length, 0);
+  });
+});
+
+test('missing, malformed or past receipt time returns 400 and sends nothing', async () => {
+  await withMockFetch(telegramOk, async (calls) => {
+    const responses = [];
+
+    responses.push(await worker.fetch(makeRequest(validPayload({ receiptTime: '' })), ENV));
+    responses.push(await worker.fetch(makeRequest(validPayload({ receiptTime: '9:00' })), ENV));
+    responses.push(
+      await worker.fetch(
+        makeRequest(validPayload({ receiptDate: '2020-01-01', receiptTime: '10:00' })),
+        ENV,
+      ),
+    );
+    responses.push(
+      await worker.fetch(
+        makeRequest(validPayload({ receiptDate: '2099-01-05', receiptTime: '25:00' })),
+        ENV,
+      ),
+    );
+
+    for (const response of responses) {
+      assert.equal(response.status, 400);
+      assert.deepEqual(await response.json(), { ok: false, error: 'invalid_request' });
+    }
+    assert.equal(calls.length, 0);
+  });
+});
+
+test('Telegram or Instagram contact is accepted', async () => {
+  await withMockFetch(telegramOk, async (calls) => {
+    for (const contact of ['@anna', 'anna.instagram']) {
+      const response = await worker.fetch(
+        makeRequest(validPayload({ customer: { name: 'Анна', contact } })),
+        ENV,
+      );
+      assert.equal(response.status, 200);
+    }
+    assert.equal(calls.length, 2);
+  });
+});
+
 test('missing required fields return 400', async () => {
   const now = new Date('2027-01-05T10:00:00Z');
 
   assert.equal(validateOrderPayload(validPayload({ customer: undefined }), { now }), null);
   assert.equal(validateOrderPayload(validPayload({ receiptDate: undefined }), { now }), null);
+  assert.equal(validateOrderPayload(validPayload({ receiptTime: undefined }), { now }), null);
   assert.equal(validateOrderPayload(validPayload({ fulfillment: 'post' }), { now }), null);
   assert.equal(validateOrderPayload(validPayload({ comment: 123 }), { now }), null);
   assert.equal(validateOrderPayload(validPayload({ total: '103.5' }), { now }), null);
@@ -264,6 +324,84 @@ test('receipt date must be valid and not earlier than today in Minsk', () => {
   const late = new Date('2027-01-04T22:30:00Z');
   assert.ok(validateOrderPayload(validPayload({ receiptDate: '2027-01-05' }), { now: late }));
   assert.equal(validateOrderPayload(validPayload({ receiptDate: '2027-01-04' }), { now: late }), null);
+});
+
+test('receipt time is required, formatted HH:MM and not earlier than now in Minsk', () => {
+  const now = new Date('2027-01-05T10:00:00Z'); // 13:00 in Minsk
+
+  assert.equal(isValidReceiptTime('00:00'), true);
+  assert.equal(isValidReceiptTime('23:59'), true);
+  assert.equal(isValidReceiptTime('24:00'), false);
+  assert.equal(isValidReceiptTime('9:00'), false);
+  assert.equal(isValidReceiptTime('12:60'), false);
+  assert.equal(isValidReceiptTime('19:30:00'), false);
+  assert.equal(isValidReceiptTime(''), false);
+  assert.equal(isValidReceiptTime(undefined), false);
+
+  assert.ok(
+    validateOrderPayload(validPayload({ receiptDate: '2027-01-05', receiptTime: '13:00' }), { now }),
+  );
+  assert.ok(
+    validateOrderPayload(validPayload({ receiptDate: '2027-01-05', receiptTime: '13:15' }), { now }),
+  );
+  assert.equal(
+    validateOrderPayload(validPayload({ receiptDate: '2027-01-05', receiptTime: '12:45' }), { now }),
+    null,
+  );
+  assert.equal(validateOrderPayload(validPayload({ receiptTime: undefined }), { now }), null);
+  assert.equal(validateOrderPayload(validPayload({ receiptTime: '' }), { now }), null);
+  assert.equal(validateOrderPayload(validPayload({ receiptTime: '19:30:00' }), { now }), null);
+
+  // 22:30 UTC is 01:30 next day in Minsk (UTC+3).
+  const late = new Date('2027-01-04T22:30:00Z');
+  assert.ok(
+    validateOrderPayload(validPayload({ receiptDate: '2027-01-05', receiptTime: '01:30' }), { now: late }),
+  );
+  assert.equal(
+    validateOrderPayload(validPayload({ receiptDate: '2027-01-05', receiptTime: '01:15' }), { now: late }),
+    null,
+  );
+});
+
+test('phone-like contact accepts only Belarusian numbers, Telegram and Instagram pass', () => {
+  const now = new Date('2027-01-05T10:00:00Z');
+  const check = (contact) =>
+    validateOrderPayload(validPayload({ customer: { name: 'Анна', contact } }), { now });
+
+  assert.equal(isValidContact('+375 (29) 123-45-67'), true);
+  assert.equal(isValidContact('+7 999 123-45-67'), false);
+  assert.equal(isValidBelarusianPhone('80 29 123-45-67'), true);
+  assert.equal(isValidBelarusianPhone('+7 999 123-45-67'), false);
+
+  for (const contact of [
+    '+375 (29) 123-45-67',
+    '+375 29 123-45-67',
+    '375291234567',
+    '375 29 123-45-67',
+    '80 29 123-45-67',
+    '80291234567',
+    '+375 17 123-45-67',
+    '+375 25 123-45-67',
+    '+375 33 123-45-67',
+    '+375 44 123-45-67',
+  ]) {
+    assert.ok(check(contact), `expected valid: ${contact}`);
+  }
+
+  for (const contact of [
+    '+7 999 123-45-67',
+    '+380 50 123-45-67',
+    '+375 99 123-45-67',
+    '+375 29 123-45-6',
+    '+375 29 123-45-678',
+    '12345',
+  ]) {
+    assert.equal(check(contact), null, `expected invalid: ${contact}`);
+  }
+
+  assert.ok(check('@anna'));
+  assert.ok(check('anna.instagram'));
+  assert.ok(check('t.me/anna'));
 });
 
 test('item count is limited to 1..50', () => {
@@ -416,6 +554,10 @@ test('successful order sends Telegram message and returns order number', async (
     assert.equal(telegramBody.text.includes('Анна'), true);
     assert.equal(telegramBody.text.includes('+375 29 000-00-00'), true);
     assert.equal(telegramBody.text.includes('05.01.2099'), true);
+    assert.equal(
+      telegramBody.text.includes('Дата получения: 05.01.2099\nВремя получения: 19:30'),
+      true,
+    );
     assert.equal(telegramBody.text.includes('самовывоз'), true);
     assert.equal(telegramBody.text.includes('Надпись «С днём рождения»'), true);
     assert.equal(telegramBody.text.includes('Классический медовик'), true);
@@ -562,6 +704,7 @@ test('message builder includes all order details as plain text', () => {
     createdAt: '2027-01-05T11:25:00.000Z',
     customer: { name: 'Анна', contact: '@anna' },
     receiptDate: '2027-01-10',
+    receiptTime: '19:30',
     fulfillment: 'pickup',
     comment: 'К 15:00',
     items: [
@@ -583,6 +726,7 @@ test('message builder includes all order details as plain text', () => {
   assert.equal(message.includes('Контакт: @anna'), true);
   assert.equal(message.includes('Получение: самовывоз'), true);
   assert.equal(message.includes('Дата получения: 10.01.2027'), true);
+  assert.equal(message.includes('Дата получения: 10.01.2027\nВремя получения: 19:30'), true);
   assert.equal(message.includes('Комментарий: К 15:00'), true);
   assert.equal(message.includes('Начинка: Домашняя карамель'), true);
   assert.equal(message.includes('2 кг × 45 Br/кг = 90 Br'), true);
@@ -614,6 +758,7 @@ test('long messages are truncated to the Telegram limit', () => {
     createdAt: '2027-01-05T11:25:00.000Z',
     customer: { name: 'Анна', contact: '@anna' },
     receiptDate: '2027-01-10',
+    receiptTime: '19:30',
     fulfillment: 'pickup',
     comment: 'я'.repeat(1000),
     items: Array.from({ length: 50 }, (_, index) => ({

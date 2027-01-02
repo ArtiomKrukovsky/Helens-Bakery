@@ -1,3 +1,4 @@
+import { INSTAGRAM_URL } from '../../config';
 import styles from './Hero.module.css';
 
 export function Hero() {
@@ -7,7 +8,7 @@ export function Hero() {
         <div>
           <p className="eyebrow">Десерты на заказ</p>
           <h1 className={styles.title}>
-            Сладкому подарку <em>повод не нужен</em>.
+            Сладкому подарку <em>повод не нужен.</em>
           </h1>
           <p className={styles.lead}>
             Торты, пирожные, трайфлы, капкейки, бомбоньерки, кейкпопсы и эскимо ручной
@@ -17,8 +18,13 @@ export function Hero() {
             <a className="btn btnPrimary" href="#cakes">
               Выбрать десерт
             </a>
-            <a className="linkArrow" href="#story">
-              Моя история <span aria-hidden="true">→</span>
+            <a
+              className="linkArrow"
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Мой Instagram <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>

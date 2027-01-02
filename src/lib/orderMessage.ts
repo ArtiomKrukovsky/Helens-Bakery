@@ -51,6 +51,7 @@ export interface OrderNotification {
     contact: string;
   };
   receiptDate: string;
+  receiptTime: string;
   fulfillment: 'pickup' | 'delivery';
   comment?: string;
   items: OrderNotificationItem[];
@@ -132,6 +133,7 @@ export function buildTelegramMessage(order: OrderNotification): string {
     `Контакт: ${order.customer.contact}`,
     `Получение: ${order.fulfillment === 'delivery' ? 'доставка' : 'самовывоз'}`,
     `Дата получения: ${formatReceiptDate(order.receiptDate)}`,
+    `Время получения: ${order.receiptTime}`,
   ];
 
   if (order.comment) {

@@ -7,6 +7,9 @@ const TELEGRAM_MAX_LENGTH = 4096;
 const MINSK_OFFSET_MS = 3 * 60 * 60 * 1000;
 const ORDER_ID_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const TRUNCATION_NOTE = '\n… Текст сокращён: сообщение длиннее лимита Telegram.';
+const RECEIPT_TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
+const PHONE_LIKE_PATTERN = /^[+\d][\d\s()\-]*$/;
+const BY_PHONE_PATTERN = /^(?:\+?375|80)(?:17|25|29|33|44)\d{7}$/;
 
 const LIMITS = {
   name: 100,
@@ -119,6 +122,31 @@ export function isValidDateString(value) {
   );
 }
 
+export function isValidReceiptTime(value) {
+  return typeof value === 'string' && RECEIPT_TIME_PATTERN.test(value);
+}
+
+function normalizePhone(value) {
+  return value.replace(/[\s()\-]/g, '');
+}
+
+export function isValidBelarusianPhone(value) {
+  return BY_PHONE_PATTERN.test(normalizePhone(value));
+}
+
+/** A contact is valid when it is phone-like only if it is a Belarusian phone number. */
+export function isValidContact(value) {
+  const phoneLike = PHONE_LIKE_PATTERN.test(value);
+  return !phoneLike || isValidBelarusianPhone(value);
+}
+
+/** Europe/Minsk is a fixed UTC+3 all year round. */
+function minskDateTimeToTimestamp(dateString, timeString) {
+  const [year, month, day] = dateString.split('-').map(Number);
+  const [hours, minutes] = timeString.split(':').map(Number);
+  return Date.UTC(year, month - 1, day, hours - 3, minutes);
+}
+
 function readTrimmedString(value, maxLength, required = true) {
   if (typeof value !== 'string') {
     return null;
@@ -156,13 +184,24 @@ export function validateOrderPayload(payload, options = {}) {
   const name = readTrimmedString(payload.customer.name, LIMITS.name);
   const contact = readTrimmedString(payload.customer.contact, LIMITS.contact);
 
-  if (!name || !contact) {
+  if (!name || !contact || !isValidContact(contact)) {
     return null;
   }
 
   const receiptDate = payload.receiptDate;
+  const receiptTime = payload.receiptTime;
 
-  if (!isValidDateString(receiptDate) || receiptDate < today) {
+  if (
+    !isValidDateString(receiptDate) ||
+    !isValidReceiptTime(receiptTime) ||
+    receiptDate < today
+  ) {
+    return null;
+  }
+
+  const receiptTimestamp = minskDateTimeToTimestamp(receiptDate, receiptTime);
+
+  if (!Number.isFinite(receiptTimestamp) || receiptTimestamp < now.getTime()) {
     return null;
   }
 
@@ -287,6 +326,7 @@ export function validateOrderPayload(payload, options = {}) {
   return {
     customer: { name, contact },
     receiptDate,
+    receiptTime,
     fulfillment,
     ...(comment ? { comment } : {}),
     items,
@@ -369,6 +409,7 @@ export function buildTelegramMessage(order) {
     `Контакт: ${order.customer.contact}`,
     `Получение: ${order.fulfillment === 'delivery' ? 'доставка' : 'самовывоз'}`,
     `Дата получения: ${formatReceiptDate(order.receiptDate)}`,
+    `Время получения: ${order.receiptTime}`,
   ];
 
   if (order.comment) {

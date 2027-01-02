@@ -14,21 +14,28 @@ interface FormValues {
   name: string;
   contact: string;
   date: string;
+  time: string;
   fulfillment: Fulfillment;
   comment: string;
   consent: boolean;
 }
 
-type FieldName = 'name' | 'contact' | 'date' | 'consent';
+type FieldName = 'name' | 'contact' | 'date' | 'time' | 'consent';
 type FieldErrors = Partial<Record<FieldName, string>>;
-type TextFieldName = 'name' | 'contact' | 'date' | 'comment';
+type TextFieldName = 'name' | 'contact' | 'date' | 'time' | 'comment';
 
-const FIELD_ORDER: FieldName[] = ['name', 'contact', 'date', 'consent'];
+const FIELD_ORDER: FieldName[] = ['name', 'contact', 'date', 'time', 'consent'];
+
+const BY_PHONE_PATTERN = /^(?:\+?375|80)(?:17|25|29|33|44)\d{7}$/;
+const PHONE_LIKE_PATTERN = /^[+\d][\d\s()-]*$/;
+const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
+const MINSK_OFFSET_MS = 3 * 60 * 60 * 1000;
 
 const INITIAL_VALUES: FormValues = {
   name: '',
   contact: '',
   date: '',
+  time: '',
   fulfillment: 'pickup',
   comment: '',
   consent: false,
@@ -44,9 +51,24 @@ function pad2(value: number): string {
   return String(value).padStart(2, '0');
 }
 
-function localTodayIso(): string {
-  const today = new Date();
-  return `${today.getFullYear()}-${pad2(today.getMonth() + 1)}-${pad2(today.getDate())}`;
+/** Europe/Minsk is a fixed UTC+3 all year round. */
+function minskTodayIso(now: Date = new Date()): string {
+  const shifted = new Date(now.getTime() + MINSK_OFFSET_MS);
+  return `${shifted.getUTCFullYear()}-${pad2(shifted.getUTCMonth() + 1)}-${pad2(shifted.getUTCDate())}`;
+}
+
+function minskDateTimeToTimestamp(date: string, time: string): number {
+  const [year, month, day] = date.split('-').map(Number);
+  const [hours, minutes] = time.split(':').map(Number);
+  return Date.UTC(year, month - 1, day, hours, minutes) - MINSK_OFFSET_MS;
+}
+
+function normalizePhone(value: string): string {
+  return value.replace(/[\s()-]/g, '');
+}
+
+function looksLikePhone(value: string): boolean {
+  return PHONE_LIKE_PATTERN.test(value);
 }
 
 function pluralPositions(count: number): string {
@@ -64,21 +86,36 @@ function pluralPositions(count: number): string {
   return `${count} позиций`;
 }
 
-function validate(values: FormValues, today: string): FieldErrors {
+function validate(values: FormValues, now: Date): FieldErrors {
   const errors: FieldErrors = {};
+  const contact = values.contact.trim();
+  const today = minskTodayIso(now);
+  const nowMs = now.getTime();
 
   if (!values.name.trim()) {
-    errors.name = 'Укажите, как к вам обращаться.';
+    errors.name = 'Укажите ваше имя.';
   }
 
-  if (!values.contact.trim()) {
+  if (!contact) {
     errors.contact = 'Оставьте телефон, Telegram или Instagram.';
+  } else if (looksLikePhone(contact) && !BY_PHONE_PATTERN.test(normalizePhone(contact))) {
+    errors.contact = 'Поддерживаются только белорусские номера: +375 (29) XXX-XX-XX.';
   }
 
   if (!values.date) {
     errors.date = 'Выберите дату получения.';
   } else if (!/^\d{4}-\d{2}-\d{2}$/.test(values.date) || values.date < today) {
     errors.date = 'Дата получения не может быть раньше сегодняшней.';
+  }
+
+  if (!TIME_PATTERN.test(values.time)) {
+    errors.time = 'Выберите время получения.';
+  } else if (
+    /^\d{4}-\d{2}-\d{2}$/.test(values.date) &&
+    values.date >= today &&
+    minskDateTimeToTimestamp(values.date, values.time) < nowMs
+  ) {
+    errors.time = 'Время получения не может быть раньше текущего.';
   }
 
   if (!values.consent) {
@@ -95,6 +132,7 @@ export function OrderForm({ lines, subtotal, onSubmit }: OrderFormProps) {
   const nameRef = useRef<HTMLInputElement>(null);
   const contactRef = useRef<HTMLInputElement>(null);
   const dateRef = useRef<HTMLInputElement>(null);
+  const timeRef = useRef<HTMLInputElement>(null);
   const consentRef = useRef<HTMLInputElement>(null);
   const websiteRef = useRef<HTMLInputElement>(null);
 
@@ -102,10 +140,11 @@ export function OrderForm({ lines, subtotal, onSubmit }: OrderFormProps) {
     name: nameRef,
     contact: contactRef,
     date: dateRef,
+    time: timeRef,
     consent: consentRef,
   };
 
-  const today = localTodayIso();
+  const today = minskTodayIso();
   const isDelivery = values.fulfillment === 'delivery';
 
   function clearError(field: FieldName) {
@@ -135,7 +174,7 @@ export function OrderForm({ lines, subtotal, onSubmit }: OrderFormProps) {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const nextErrors = validate(values, today);
+    const nextErrors = validate(values, new Date());
     setErrors(nextErrors);
 
     const firstInvalid = FIELD_ORDER.find((field) => nextErrors[field]);
@@ -152,6 +191,7 @@ export function OrderForm({ lines, subtotal, onSubmit }: OrderFormProps) {
         contact: values.contact.trim(),
       },
       receiptDate: values.date,
+      receiptTime: values.time,
       fulfillment: values.fulfillment,
       ...(comment ? { comment } : {}),
       items: lines.map((line) => ({
@@ -242,7 +282,7 @@ export function OrderForm({ lines, subtotal, onSubmit }: OrderFormProps) {
             name="name"
             type="text"
             className={styles.fieldInput}
-            placeholder="Как к вам обращаться"
+            placeholder="Ваше имя"
             autoComplete="name"
             maxLength={FIELD_LIMITS.name}
             value={values.name}
@@ -268,7 +308,7 @@ export function OrderForm({ lines, subtotal, onSubmit }: OrderFormProps) {
             name="contact"
             type="text"
             className={styles.fieldInput}
-            placeholder="Телефон, Telegram или Instagram"
+            placeholder="Телефон +375, Telegram или Instagram"
             autoComplete="tel"
             maxLength={FIELD_LIMITS.contact}
             value={values.contact}
@@ -281,28 +321,52 @@ export function OrderForm({ lines, subtotal, onSubmit }: OrderFormProps) {
           </p>
         </div>
 
-        <div className={`${styles.field} ${errors.date ? styles.fieldInvalid : ''}`}>
-          <div className={styles.fieldTop}>
-            <label htmlFor="order-date" className={styles.fieldLabel}>
-              Дата получения
-            </label>
-            <span className={styles.fieldHint}>Время согласуем</span>
+        <div className={styles.fieldRow}>
+          <div className={`${styles.field} ${errors.date ? styles.fieldInvalid : ''}`}>
+            <div className={styles.fieldTop}>
+              <label htmlFor="order-date" className={styles.fieldLabel}>
+                Дата получения
+              </label>
+            </div>
+            <input
+              ref={dateRef}
+              id="order-date"
+              name="date"
+              type="date"
+              className={styles.fieldInput}
+              min={today}
+              value={values.date}
+              onChange={(event) => updateText('date', event.target.value)}
+              aria-invalid={errors.date ? true : undefined}
+              aria-describedby={errors.date ? 'order-date-error' : undefined}
+            />
+            <p id="order-date-error" className={styles.fieldError} role="alert">
+              {errors.date}
+            </p>
           </div>
-          <input
-            ref={dateRef}
-            id="order-date"
-            name="date"
-            type="date"
-            className={styles.fieldInput}
-            min={today}
-            value={values.date}
-            onChange={(event) => updateText('date', event.target.value)}
-            aria-invalid={errors.date ? true : undefined}
-            aria-describedby={errors.date ? 'order-date-error' : undefined}
-          />
-          <p id="order-date-error" className={styles.fieldError} role="alert">
-            {errors.date}
-          </p>
+
+          <div className={`${styles.field} ${errors.time ? styles.fieldInvalid : ''}`}>
+            <div className={styles.fieldTop}>
+              <label htmlFor="order-time" className={styles.fieldLabel}>
+                Время получения
+              </label>
+            </div>
+            <input
+              ref={timeRef}
+              id="order-time"
+              name="time"
+              type="time"
+              className={styles.fieldInput}
+              step="900"
+              value={values.time}
+              onChange={(event) => updateText('time', event.target.value)}
+              aria-invalid={errors.time ? true : undefined}
+              aria-describedby={errors.time ? 'order-time-error' : undefined}
+            />
+            <p id="order-time-error" className={styles.fieldError} role="alert">
+              {errors.time}
+            </p>
+          </div>
         </div>
 
         <fieldset className={styles.radiogroup}>

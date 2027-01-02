@@ -25,6 +25,7 @@ export interface OrderPayload {
     contact: string;
   };
   receiptDate: string;
+  receiptTime: string;
   fulfillment: Fulfillment;
   comment?: string;
   items: OrderItemPayload[];

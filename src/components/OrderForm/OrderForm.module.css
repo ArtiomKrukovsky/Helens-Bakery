@@ -199,6 +199,12 @@
   min-width: 0;
 }
 
+.fieldRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
 .fieldTop {
   display: flex;
   flex-wrap: wrap;
